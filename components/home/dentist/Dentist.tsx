@@ -66,7 +66,7 @@ export default function Dentist() {
               {first}
             </span>
           </span>
-          <span className="block overflow-hidden pb-[0.06em]">
+          <span className="block overflow-hidden pb-[0.18em] -mb-[0.12em]">
             <span data-line className="block text-[clamp(3.4rem,6.6vw,6.8rem)] text-brand">
               {rest.join(" ")}
             </span>
