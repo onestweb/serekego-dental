@@ -15,11 +15,11 @@ npm run build    # static site in out/
 **Deploy:** import the repo into Vercel (framework: Next.js, no settings needed). It is a
 static export, so `out/` can also be zipped into `public_html` like the other onestweb sites.
 
-No backend, no CRM: the time picker, enquiry form and assistant all hand off to WhatsApp.
+No backend, no CRM: the enquiry form and assistant hand off to WhatsApp.
 
 ## Pages
 
-- `/` Home: hero (Three.js clock ring + live time picker), the practice, why patients choose
+- `/` Home: hero (Three.js clock ring), the practice, why patients choose
   us, care and services, meet the dentist, your first visit, FAQ, location, booking band.
 - `/treatments`: general, preventive, restorative, cosmetic, additional, how treatment works,
   treatment FAQ, booking band.
@@ -43,7 +43,7 @@ queues, and reviews are never invented. Add real ones when they exist.
   line; phone menu is a sheet rising from the bottom.
 - Hero: Three.js ring of 12 cards (photos alternating with appointment times) like a clock
   face around the headline, a mint sweep for how much of today has gone, slow spin, pointer
-  lean, scroll flattens it. Live time picker below → WhatsApp request.
+  lean, scroll flattens it. Buttons below: book a time, call.
 - Sections: image-led throughout, no icons. Why: expanding photo panels. Services: index
   with swapping photo. First visit: pinned photo that changes per step, with times instead
   of step numbers. Photos unmask from a circle (the clock face) as they enter.

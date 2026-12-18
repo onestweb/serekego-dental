@@ -11,8 +11,7 @@
    headline: practice photos and appointment times go round like the
    hours on a clock, and a mint sweep shows how much of today has
    passed. The promise sits in the middle ("Book your time. Skip the
-   queue."), and the live time picker below lets a visitor request a
-   real half-hour slot straight away on WhatsApp.
+   queue."), with buttons to book a time or call.
 
    Sections in this file:
      1. CONTENT
@@ -21,7 +20,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef } from "react";
-import TimePicker from "@/components/ui/booking/TimePicker";
+import Button from "@/components/buttons/Button";
 import { gsap, revealUp, revealWords, SplitWords, useGsap } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
 
@@ -65,8 +64,13 @@ export default function Hero() {
         <p data-up className="mt-3 text-[15px] text-white/65">
           {WHERE}
         </p>
-        <div data-up className="mt-10 w-full max-w-2xl text-left">
-          <TimePicker />
+        <div data-up className="mt-10 flex flex-wrap justify-center gap-3">
+          <Button href="/contact#book" variant="mint" size="lg">
+            Book a time
+          </Button>
+          <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
+            Call {SITE.phone.display}
+          </Button>
         </div>
       </div>
     </section>
