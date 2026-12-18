@@ -1,55 +1,120 @@
+"use client";
+
 /* ==================================================================
    03 WHY CHOOSE US
    ------------------------------------------------------------------
    <Why />  id="why"
 
-   Four tall photo panels in a row, each carrying one honest reason in
-   large type over a dark scrim at its foot. On wide screens the panel
-   under the pointer widens and the others narrow; on phones they stack
-   as full-width photo cards. No icons: the photos carry it.
+   Full screen, one reason at a time. On wide screens the section pins
+   and fills the screen with a photo; each next reason opens as a
+   circle growing from the middle of the page (like a clock face
+   opening) over the one before, with its title set very large in
+   white and its sentence underneath. A row of four short labels along
+   the bottom shows where you are. On phones and under reduced motion
+   the reasons are full-width photos, one under the other.
+   Client references: kopp heroes "United Carriers circular reveal",
+   testimonials "Masked panels".
 
    Sections in this file:
      1. CONTENT
      2. SECTION
    ================================================================== */
 
-import Photo from "@/components/ui/media/Photo";
-import Reveal from "@/components/ui/reveal/Reveal";
-import SectionHeading from "@/components/ui/sectionheading/SectionHeading";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
 const TITLE = "Why patients choose Serekego";
-const TEXT = "Five-hour waits are what people remember about the dentist. We built the practice around never doing that to you.";
 const REASONS = [
-  { title: "Your own time", text: "You book a half-hour slot and keep it. No queue, no walking in and out.", src: "/photos/dentist-patient-light.jpg", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
-  { title: "One dentist, your whole visit", text: "The same dentist from the first question to the last check.", src: "/photos/dentist-loupes.jpg", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
-  { title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
-  { title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/surgery-room-team.jpg", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
+  { short: "Your time", title: "Your own time", text: "You book a half-hour slot and keep it. No queue, no walking in and out.", src: "/photos/dentist-patient-light.jpg", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
+  { short: "One dentist", title: "One dentist, your whole visit", text: "The same dentist from the first question to the last check.", src: "/photos/dentist-loupes.jpg", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
+  { short: "Plain words", title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
+  { short: "Lasting care", title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/surgery-room-team.jpg", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
 ];
+const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function Why() {
+  const ref = useRef<HTMLElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const n = REASONS.length;
+
+  useGsap(ref, (root) => {
+    const mm = gsap.matchMedia();
+    mm.add(DESKTOP, () => {
+      setPinned(true);
+      let tl: gsap.core.Timeline | undefined;
+      // Build the pin only after React has switched the layout to full screen,
+      // so ScrollTrigger measures the pinned size, not the stacked list.
+      const raf = requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const layers = gsap.utils.toArray<HTMLElement>("[data-layer]", root);
+          gsap.set(layers.slice(1), { clipPath: "circle(0% at 50% 50%)" });
+          tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: root.querySelector("[data-stage]"),
+              start: "top top",
+              end: () => `+=${innerHeight * (n - 0.5)}`,
+              pin: true,
+              scrub: 0.5,
+              onUpdate: (s) => setActive(Math.min(n - 1, Math.round(s.progress * (n - 1)))),
+            },
+          });
+          layers.slice(1).forEach((l, i) => {
+            tl!.to(l, { clipPath: "circle(75% at 50% 50%)", ease: "power2.inOut", duration: 1 }, i);
+            tl!.fromTo(l.querySelector("img"), { scale: 1.35 }, { scale: 1, ease: "power2.out", duration: 1 }, i);
+          });
+          ScrollTrigger.refresh();
+        }),
+      );
+      return () => {
+        cancelAnimationFrame(raf);
+        tl?.scrollTrigger?.kill();
+        tl?.kill();
+        setPinned(false);
+        setActive(0);
+      };
+    });
+    return () => mm.revert();
+  });
+
   return (
-    <Reveal id="why" labelledBy="why-h" className="bg-surface py-[clamp(5rem,12vw,10rem)]">
-      <div className="wrap">
-        <SectionHeading id="why-h" title={TITLE} text={TEXT} align="split" />
-        <ul className="mt-14 flex flex-col gap-4 lg:h-[34rem] lg:flex-row">
-          {REASONS.map((r) => (
-            <li key={r.title} data-up className="group relative min-h-[26rem] overflow-hidden rounded-card lg:min-h-0 lg:flex-1 lg:transition-[flex-grow] lg:duration-700 lg:ease-site lg:hover:flex-[1.9]">
-              <Photo src={r.src} alt={r.alt} position={r.pos} className="absolute inset-0 !rounded-none transition-transform duration-[1.2s] ease-site group-hover:scale-105" sizes="(min-width:1024px) 30vw, 100vw" reveal={false} />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-[linear-gradient(to_top,rgba(15,30,51,.92),rgba(15,30,51,0))]" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                <h3 className="text-[clamp(1.6rem,2.2vw,2.1rem)]">{r.title}</h3>
-                <p className="mt-3 max-w-xs text-[16px] text-white/85">{r.text}</p>
+    <section ref={ref} id="why" aria-labelledby="why-h" className="bg-header-background text-white">
+      <div data-stage className={`relative ${pinned ? "h-svh overflow-hidden" : "wrap py-[clamp(5rem,11vw,8rem)]"}`}>
+        <h2 id="why-h" className={pinned ? "absolute left-[var(--gutter)] top-28 z-20 text-[18px] font-semibold text-[#8fe0bb]" : "text-[clamp(2.2rem,7vw,3.2rem)] tracking-[-0.03em]"}>
+          {TITLE}
+        </h2>
+
+        <ul className={pinned ? "" : "mt-10 grid gap-5"}>
+          {REASONS.map((r, i) => (
+            <li key={r.title} data-layer className={pinned ? "absolute inset-0" : "relative min-h-[30rem] overflow-hidden rounded-[28px]"} style={pinned ? { zIndex: i + 1 } : undefined}>
+              <Image src={r.src} alt={r.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: r.pos }} />
+              <div aria-hidden="true" /* taste-skill-ignore: neutral scrim under text on a photo */ className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(15,30,51,.25),rgba(15,30,51,.8))]" />
+              <div className={`absolute inset-x-0 ${pinned ? "top-1/2 -translate-y-1/2 text-center" : "bottom-0 p-7"}`}>
+                <h3 className={`mx-auto ${pinned ? "max-w-[15ch] text-[clamp(3.4rem,7.6vw,7.6rem)] leading-[0.92] tracking-[-0.045em]" : "text-[clamp(2rem,8vw,2.6rem)] leading-[1] tracking-[-0.03em]"}`}>{r.title}</h3>
+                <p className={`mx-auto mt-5 max-w-md text-white/90 ${pinned ? "text-[20px]" : "text-[17px]"}`}>{r.text}</p>
               </div>
             </li>
           ))}
         </ul>
+
+        {pinned && (
+          <ol aria-hidden="true" className="absolute inset-x-0 bottom-10 z-20 mx-auto flex w-max gap-[clamp(1.5rem,4vw,3.5rem)] text-[15px] font-semibold">
+            {REASONS.map((r, i) => (
+              <li key={r.short} className={`flex items-center gap-2.5 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-45"}`}>
+                <span className={`size-2.5 rounded-full transition-colors duration-500 ${i <= active ? "bg-[#8fe0bb]" : "bg-white/50"}`} />
+                {r.short}
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
-    </Reveal>
+    </section>
   );
 }
