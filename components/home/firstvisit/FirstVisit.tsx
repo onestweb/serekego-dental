@@ -51,7 +51,7 @@ export default function FirstVisit() {
   }, []);
 
   return (
-    <Reveal id="first-visit" labelledBy="visit-h" className="bg-surface py-[clamp(5rem,12vw,10rem)]">
+    <Reveal id="first-visit" labelledBy="visit-h" className="bg-surface py-section">
       <div className="wrap">
         <SectionHeading id="visit-h" title={TITLE} text={TEXT} align="split" />
         <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">

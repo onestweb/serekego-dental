@@ -27,7 +27,7 @@ type Props = { title?: string; text?: string; photo?: { src: string; alt: string
 const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 export default function BookingBand({
-  title = "Your time is waiting",
+  title = "Your time awaits",
   text = "Choose a time that suits you and keep it. No queue, no guessing.",
   photo = { src: "/photos/dentist-loupes.jpg", alt: "A dentist at work with magnifying loupes", pos: "60% 40%" },
 }: Props) {
@@ -59,7 +59,7 @@ export default function BookingBand({
         <div className="absolute inset-0 bg-[rgba(15,30,51,.72)]" />
       </div>
 
-      <div className="wrap flex min-h-[clamp(36rem,95svh,58rem)] flex-col items-center justify-center py-[clamp(4rem,9vw,7rem)] text-center">
+      <div className="wrap flex min-h-[clamp(36rem,95svh,58rem)] flex-col items-center justify-center py-section text-center">
         <p data-clock aria-hidden="true" className="f-head text-[clamp(5.5rem,19vw,17rem)] font-semibold leading-[0.85] tracking-[-0.06em] text-[#8fe0bb] tnum">
           {now ?? "08:00"}
         </p>

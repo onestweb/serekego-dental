@@ -59,7 +59,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-[clamp(5rem,12vw,10rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="overflow-hidden py-section">
       <div className="wrap">
         <h2 id="practice-h" className="max-w-[16ch] text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98] tracking-[-0.04em]">
           <SplitWords>{TITLE}</SplitWords>

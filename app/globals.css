@@ -85,3 +85,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* One vertical rhythm for every content section on this site: change it here, never per section. */
+:root { --section-y: clamp(5rem,12vw,10rem); }
+@utility py-section { padding-block: var(--section-y); }

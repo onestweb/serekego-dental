@@ -86,7 +86,7 @@ export default function Why() {
 
   return (
     <section ref={ref} id="why" aria-labelledby="why-h" className="bg-header-background text-white">
-      <div data-stage className={`relative ${pinned ? "h-svh overflow-hidden" : "wrap py-[clamp(5rem,11vw,8rem)]"}`}>
+      <div data-stage className={`relative ${pinned ? "h-svh overflow-hidden" : "wrap py-section"}`}>
         <h2 id="why-h" className={pinned ? "absolute left-[var(--gutter)] top-28 z-20 text-[18px] font-semibold text-[#8fe0bb]" : "text-[clamp(2.2rem,7vw,3.2rem)] tracking-[-0.03em]"}>
           {TITLE}
         </h2>

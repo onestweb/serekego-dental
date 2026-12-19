@@ -20,7 +20,7 @@ import { WEEK } from "@/lib/hours";
 export default function Hours() {
   const open = useOpenState();
   return (
-    <Reveal id="hours" labelledBy="hours-h" className="py-[clamp(5rem,11vw,9rem)]">
+    <Reveal id="hours" labelledBy="hours-h" className="py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
           <SectionHeading id="hours-h" title="Opening hours" text={open?.line} />

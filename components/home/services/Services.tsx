@@ -71,7 +71,7 @@ export default function Services() {
   });
 
   return (
-    <section ref={ref} id="services" aria-labelledby="services-h" className="py-[clamp(5rem,12vw,10rem)]">
+    <section ref={ref} id="services" aria-labelledby="services-h" className="py-section">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <h2 id="services-h" className="text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98] tracking-[-0.04em]">

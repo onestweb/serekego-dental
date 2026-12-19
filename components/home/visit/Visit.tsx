@@ -62,7 +62,7 @@ export default function Visit({ id = "visit", full = false }: { id?: string; ful
   });
 
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className="py-[clamp(5rem,12vw,10rem)]">
+    <Reveal id={id} labelledBy={`${id}-h`} className="py-section">
       <div ref={ref} className="wrap">
         <h2 id={`${id}-h`} className="text-[18px] font-semibold text-brand">
           {TITLE}
@@ -71,7 +71,8 @@ export default function Visit({ id = "visit", full = false }: { id?: string; ful
         <div className="mt-5 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
           <address className="not-italic">
             <span data-up className="f-head block text-[clamp(2.6rem,6.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
-              {SITE.street}
+              {SITE.street.split(", ")[0]}
+              <span className="mt-2 block text-[0.5em] tracking-[-0.03em]">{SITE.street.split(", ").slice(1).join(", ")}</span>
             </span>
             <span data-up className="mt-4 block text-[clamp(1.2rem,1.9vw,1.55rem)] text-muted">
               {SITE.streetLine2}, {SITE.town}
@@ -118,7 +119,7 @@ export default function Visit({ id = "visit", full = false }: { id?: string; ful
                 <div key={d.day} className="grid grid-cols-[clamp(6rem,12vw,9rem)_1fr] items-center gap-0">
                   <dt className={`text-[16px] font-semibold ${today ? "text-brand" : ""}`}>
                     {d.day}
-                    {today && <span className="ml-2 text-[13px] font-medium text-accent">today</span>}
+                    {today && <span className="ml-2 text-[13px] font-semibold text-brand">today</span>}
                   </dt>
                   <dd className="relative h-11 rounded-full bg-surface">
                     <span className={`absolute inset-y-0 left-4 flex items-center text-[15px] tnum ${d.closed ? "text-muted" : "font-semibold sm:hidden"} ${today ? "text-brand" : ""}`}>{d.closed ? "Closed" : `${d.open}–${d.close}`}</span>

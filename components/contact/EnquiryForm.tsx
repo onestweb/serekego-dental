@@ -79,7 +79,7 @@ export default function EnquiryForm() {
   const label = "grid gap-2 text-[15px] font-medium";
 
   return (
-    <Reveal id="contact" labelledBy="contact-h" className="py-[clamp(5rem,11vw,9rem)]">
+    <Reveal id="contact" labelledBy="contact-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="relative min-h-[30rem] overflow-hidden rounded-card text-white">

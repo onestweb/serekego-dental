@@ -34,7 +34,7 @@ export default function ContactPage() {
       <Visit id="find-us" full />
       <Hours />
       <NewPatients />
-      <Faq id="contact-faq" title="Questions about appointments" items={CONTACT_FAQ} photo={{ src: "/photos/braces-closeup.jpg", alt: "A close-up of a patient's teeth", pos: "50% 40%" }} tone="surface" />
+      <Faq id="contact-faq" title="Booking questions" items={CONTACT_FAQ} photo={{ src: "/photos/braces-closeup.jpg", alt: "A close-up of a patient's teeth", pos: "50% 40%" }} tone="surface" />
       <BookingBand title="Talk to us today" text="Call, WhatsApp or send a request, and reception will find you a time." />
     </>
   );

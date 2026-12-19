@@ -23,7 +23,7 @@ export default function TreatmentGroup({ group, photo, flip = false, tone = "whi
   const g = GROUPS.find((x) => x.id === group)!;
   const items = TREATMENTS.filter((t) => t.group === group);
   return (
-    <Reveal id={group} labelledBy={`${group}-h`} className={`py-[clamp(4.5rem,10vw,8.5rem)] ${tone === "surface" ? "bg-surface" : ""}`}>
+    <Reveal id={group} labelledBy={`${group}-h`} className={`py-section ${tone === "surface" ? "bg-surface" : ""}`}>
       <div className={`wrap grid gap-12 lg:grid-cols-2 lg:gap-20 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <Photo src={photo.src} alt={photo.alt} position={photo.pos} className="aspect-[4/5] lg:sticky lg:top-28 lg:self-start" />
         <div className="lg:py-6">

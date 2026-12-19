@@ -59,7 +59,7 @@ export default function Dentist() {
         <Image src={ROOM.src} alt={ROOM.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: ROOM.pos }} />
       </div>
 
-      <div className="flex flex-col justify-center px-[var(--gutter)] py-[clamp(4rem,9vw,7rem)] lg:pl-[clamp(3rem,6vw,6rem)]">
+      <div className="flex flex-col justify-center px-[var(--gutter)] py-section lg:pl-[clamp(3rem,6vw,6rem)]">
         <h2 id="dentist-h" className="leading-[0.88] tracking-[-0.05em]">
           <span className="block overflow-hidden">
             <span data-line className="block text-[clamp(2rem,3.6vw,3.2rem)] text-muted/70">

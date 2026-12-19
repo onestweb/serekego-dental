@@ -23,7 +23,7 @@ const WAYS = [
 
 export default function Direct() {
   return (
-    <Reveal id="direct" labelledBy="direct-h" className="bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <Reveal id="direct" labelledBy="direct-h" className="bg-surface py-section">
       <div className="wrap">
         <SectionHeading id="direct-h" title={TITLE} text={TEXT} align="split" />
         <ul className="mt-12 grid gap-4 md:grid-cols-3">

@@ -24,7 +24,7 @@ const STAGES = [
 
 export default function Understanding() {
   return (
-    <Reveal id="how-it-works" labelledBy="how-h" className="bg-header-background py-[clamp(5rem,11vw,9rem)] text-white">
+    <Reveal id="how-it-works" labelledBy="how-h" className="bg-header-background py-section text-white">
       <div className="wrap">
         <SectionHeading id="how-h" title={TITLE} text={TEXT} align="split" tone="light" />
       </div>
