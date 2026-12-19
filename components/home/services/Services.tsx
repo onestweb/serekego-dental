@@ -1,19 +1,18 @@
 "use client";
 
 /* ==================================================================
-   04 CARE AND SERVICES
+   04 THE CARE WE OFFER
    ------------------------------------------------------------------
    <Services />  id="services"
 
-   A timetable, not a menu of cards. Each treatment is one wide row:
-   its name on the left and how long it takes set very large in blue
-   on the right, because time is what this practice is about. The rows
-   stretch out from the left as they scroll into view. On wide screens
-   a photo of the treatment follows the pointer while you are over a
-   row, and the row's one-line summary slides open. Each row links to
-   that treatment on the Treatments on the clock page.
-   Client references: kopp services "Vooban" (oversized figures, rows
-   expanding horizontally) and "Paris by Emily" (cursor image reveal).
+   The arc (after Framer "Arc Carousel Gallery"). The treatments ride
+   the rim of a big clock face: photo cards stand along a wide arc,
+   each tilted to follow the curve, the one at twelve o'clock upright
+   and largest. Drag sideways (mouse or finger) to turn the dial; it
+   coasts and then clicks into place on the nearest card. The arrows,
+   arrow keys or a tap on a side card turn it one step. The card at
+   the top is named below with its time in the chair and a link.
+   Reduced motion: the dial turns without coasting.
 
    Sections in this file:
      1. CONTENT
@@ -22,9 +21,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
-import { gsap, SplitWords, useGsap, revealWords } from "@/components/ui/motion/motion";
+import { gsap, SplitWords, useGsap } from "@/components/ui/motion/motion";
 import { TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
@@ -32,91 +31,114 @@ import { TREATMENTS } from "@/lib/content";
    ================================================================== */
 const TITLE = "The care we offer";
 const TEXT = "General dentistry for the whole family, from the first check-up to a full set of dentures.";
-const SHOW = ["check-up", "cleaning", "fillings", "extractions", "root-canal", "whitening"];
-const PHOTO: Record<string, { src: string; pos?: string }> = {
-  "check-up": { src: "/photos/room-wide-sm.jpg", pos: "50% 35%" },
-  cleaning: { src: "/photos/xray-desk-sm.jpg" },
-  fillings: { src: "/photos/xray-held-sm.jpg" },
-  extractions: { src: "/photos/chair-check-sm.jpg" },
-  "root-canal": { src: "/photos/model-tall-sm.jpg", pos: "50% 30%" },
-  whitening: { src: "/photos/room-smile-sm.jpg", pos: "50% 40%" },
-};
+const SHOW: { id: string; src: string; pos?: string }[] = [
+  { id: "check-up", src: "/photos/room-wide.jpg", pos: "50% 35%" },
+  { id: "cleaning", src: "/photos/xray-desk.jpg" },
+  { id: "fillings", src: "/photos/xray-held.jpg" },
+  { id: "extractions", src: "/photos/chair-check.jpg" },
+  { id: "root-canal", src: "/photos/model-tall.jpg", pos: "50% 30%" },
+  { id: "whitening", src: "/photos/room-smile.jpg", pos: "50% 40%" },
+  { id: "dentures", src: "/photos/family-xray.jpg" },
+  { id: "children", src: "/photos/xray-tall.jpg" },
+];
+const STEP = 11; // degrees between cards on the rim
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function Services() {
-  const items = TREATMENTS.filter((t) => SHOW.includes(t.id));
   const ref = useRef<HTMLElement | null>(null);
-  const [on, setOn] = useState<string | null>(null);
+  const dial = useRef<HTMLDivElement | null>(null);
+  const [on, setOn] = useState(2);
+  const api = useRef<{ to: (i: number) => void } | null>(null);
+  const items = SHOW.map((s) => ({ ...s, t: TREATMENTS.find((t) => t.id === s.id)! })).filter((s) => s.t);
+  const n = items.length;
+  const t = items[on].t;
 
   useGsap(ref, (root) => {
-    gsap.timeline({ scrollTrigger: { trigger: root, start: "top 75%", once: true } }).add(revealWords(root.querySelectorAll("[data-word]")));
-    root.querySelectorAll("[data-row]").forEach((row) => {
-      gsap.fromTo(row, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", scrollTrigger: { trigger: row, start: "top 92%", end: "top 62%", scrub: 0.5 } });
-    });
-    // The photo that follows the pointer (wide screens with a mouse only)
-    const card = root.querySelector<HTMLElement>("[data-cursor]");
-    if (!card || !matchMedia("(hover: hover) and (min-width: 1024px)").matches) return;
-    const x = gsap.quickTo(card, "x", { duration: 0.55, ease: "power3" });
-    const y = gsap.quickTo(card, "y", { duration: 0.55, ease: "power3" });
-    const list = root.querySelector<HTMLElement>("[data-list]")!;
-    const move = (e: PointerEvent) => {
-      const b = list.getBoundingClientRect();
-      x(e.clientX - b.left);
-      y(e.clientY - b.top);
-    };
-    list.addEventListener("pointermove", move);
-    return () => list.removeEventListener("pointermove", move);
+    gsap.from(root.querySelectorAll("[data-up]"), { autoAlpha: 0, y: 24, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: root, start: "top 75%", once: true } });
+    gsap.from(dial.current, { rotate: 40, autoAlpha: 0, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: root, start: "top 65%", once: true } });
   });
 
+  useEffect(() => {
+    const el = dial.current;
+    if (!el) return;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-card]"));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let a = -2 * STEP, v = 0, target: number | null = -2 * STEP, drag = false, lastX = 0, moved = 0, raf = 0, cur = 2;
+    const R = () => Math.max(760, el.clientWidth * 0.95);
+
+    const layout = () => {
+      const r = R();
+      cards.forEach((c, i) => {
+        const deg = i * STEP + a;
+        const rad = (deg * Math.PI) / 180;
+        const x = Math.sin(rad) * r, y = r - Math.cos(rad) * r;
+        const near = Math.max(0, 1 - Math.abs(deg) / (STEP * 1.2));
+        c.style.transform = `translate(-50%, 0) translate(${x}px, ${y}px) rotate(${deg}deg) scale(${0.82 + near * 0.18})`;
+        c.style.opacity = String(Math.abs(deg) > 70 ? 0 : 1);
+        c.style.zIndex = String(100 - Math.round(Math.abs(deg)));
+      });
+      const idx = Math.max(0, Math.min(n - 1, Math.round(-a / STEP)));
+      if (idx !== cur) { cur = idx; setOn(idx); }
+    };
+    const loop = () => {
+      if (!drag) {
+        if (target !== null) { a += (target - a) * (still ? 1 : 0.14); if (Math.abs(target - a) < 0.02) { a = target; target = null; } }
+        else { a += v; v *= 0.92; if (Math.abs(v) < 0.05) { v = 0; target = Math.round(a / STEP) * STEP; } }
+        a = Math.max(-(n - 1) * STEP - 6, Math.min(6, a));
+      }
+      layout();
+      raf = requestAnimationFrame(loop);
+    };
+    const down = (e: PointerEvent) => { drag = true; target = null; lastX = e.clientX; moved = 0; v = 0; el.setPointerCapture(e.pointerId); };
+    const move = (e: PointerEvent) => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; const d = (dx / el.clientWidth) * 60; a += d; v = still ? 0 : d; moved += Math.abs(dx); };
+    const up = () => { if (!drag) return; drag = false; if (still || Math.abs(v) < 0.3) target = Math.round(a / STEP) * STEP; };
+    const click = (e: MouseEvent) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } };
+    api.current = { to: (i) => { target = -Math.max(0, Math.min(n - 1, i)) * STEP; v = 0; } };
+
+    el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); el.addEventListener("click", click, true);
+    window.addEventListener("resize", layout);
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("click", click, true); window.removeEventListener("resize", layout); };
+  }, [n]);
+
   return (
-    <section ref={ref} id="services" aria-labelledby="services-h" className="py-section">
+    <section ref={ref} id="services" aria-labelledby="services-h" className="overflow-hidden py-section">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <h2 id="services-h" className="text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98] tracking-[-0.04em]">
             <SplitWords>{TITLE}</SplitWords>
           </h2>
-          <p className="max-w-sm text-[18px] text-muted">{TEXT}</p>
+          <p data-up className="max-w-sm text-[18px] text-muted">{TEXT}</p>
         </div>
+      </div>
 
-        <ul data-list className="relative mt-[clamp(3rem,6vw,5rem)]" onPointerLeave={() => setOn(null)}>
-          {items.map((t) => (
-            <li key={t.id} data-row>
-              <Link
-                href={`/clock#${t.id}`}
-                onPointerEnter={() => setOn(t.id)}
-                onFocus={() => setOn(t.id)}
-                onBlur={() => setOn(null)}
-                className="group grid items-center gap-x-6 py-[clamp(1rem,2.2vw,1.6rem)] sm:grid-cols-[1fr_auto]"
-              >
-                <span className="f-head text-[clamp(1.7rem,3.4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.03em] transition-[transform,color] duration-500 ease-site group-hover:translate-x-3 group-hover:text-brand group-focus-visible:translate-x-3">
-                  {t.name.replace(" and consultations", "")}
-                </span>
-                <span className="f-head mt-1 text-[1.35rem] sm:mt-0 sm:text-right sm:text-[clamp(1.5rem,4.2vw,4rem)] font-semibold leading-none tracking-[-0.04em] text-brand tnum">{t.time.replace(" minutes", " min")}</span>
-                <span className={`grid transition sm:col-span-2-[grid-template-rows,opacity] duration-500 ease-site ${on === t.id ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <span className="overflow-hidden">
-                    <span className="block max-w-xl pt-3 text-[17px] text-muted group-hover:translate-x-3">{t.short}</span>
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
+      <div
+        ref={dial}
+        tabIndex={0}
+        aria-label="Treatments on a dial, drag or use the arrow keys"
+        onKeyDown={(e) => { if (e.key === "ArrowRight") api.current?.to(on + 1); if (e.key === "ArrowLeft") api.current?.to(on - 1); }}
+        className="relative mt-14 h-[24rem] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-brand sm:h-[28rem]"
+      >
+        {items.map((s, i) => (
+          <button key={s.id} type="button" data-card tabIndex={-1} aria-hidden={i !== on} onClick={() => api.current?.to(i)} className="absolute left-1/2 top-0 aspect-[3/4] w-[min(56vw,15rem)] origin-[50%_50%] overflow-hidden rounded-media will-change-transform">
+            <Image src={s.src} alt="" fill sizes="15rem" draggable={false} className="pointer-events-none object-cover" style={{ objectPosition: s.pos ?? "50% 40%" }} />
+          </button>
+        ))}
+      </div>
 
-          {/* Pointer photo */}
-          <li data-cursor aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 hidden lg:block">
-            <div className={`relative -ml-32 -mt-40 aspect-[4/5] w-64 overflow-hidden rounded-[26px] transition-[transform,opacity] duration-500 ease-site ${on ? "rotate-[-4deg] scale-100 opacity-100" : "rotate-0 scale-50 opacity-0"}`}>
-              {items.map((t) => (
-                <Image key={t.id} src={PHOTO[t.id].src} alt="" fill sizes="16rem" className={`object-cover transition-opacity duration-300 ${on === t.id ? "opacity-100" : "opacity-0"}`} style={{ objectPosition: PHOTO[t.id].pos }} />
-              ))}
-            </div>
-          </li>
-        </ul>
-
+      <div className="wrap -mt-4 text-center" aria-live="polite">
+        <p className="f-head text-[clamp(1.5rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.04em] text-brand tnum">{t.time.replace(" minutes", " min")}</p>
+        <h3 className="mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.02] tracking-[-0.03em]">{t.name}</h3>
+        <p className="mx-auto mt-3 max-w-md text-[17px] text-muted">{t.short}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onClick={() => api.current?.to(on - 1)} aria-label="Previous treatment" className="grid size-12 place-items-center rounded-full bg-surface text-[20px]">←</button>
+          <Link href={`/clock#${t.id}`} className="px-3 text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">How long, and why</Link>
+          <button type="button" onClick={() => api.current?.to(on + 1)} aria-label="Next treatment" className="grid size-12 place-items-center rounded-full bg-foreground text-[20px] text-white">→</button>
+        </div>
         <div className="mt-10">
-          <Button href="/clock" variant="ghost">
-            All treatments
-          </Button>
+          <Button href="/clock" variant="ghost">All treatments</Button>
         </div>
       </div>
     </section>

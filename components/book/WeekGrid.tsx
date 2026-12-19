@@ -42,6 +42,11 @@ export default function WeekGrid() {
   const [pick, setPick] = useState<{ iso: string; label: string; m: number } | null>(null);
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
+
+  // Tell the appointment card on this page which time was picked
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("slot-pick", { detail: pick ? { day: pick.label, time: hm(pick.m) } : null }));
+  }, [pick]);
   useEffect(() => {
     const f = requestAnimationFrame(() => {
       setDays(nextOpenDays(5));

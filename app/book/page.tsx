@@ -2,6 +2,7 @@
    questions. Sections live in components/book/ and clock/. */
 
 import type { Metadata } from "next";
+import AppointmentCard from "@/components/book/AppointmentCard";
 import WeekGrid from "@/components/book/WeekGrid";
 import TimeAnswers from "@/components/clock/TimeAnswers";
 import ClockHero from "@/components/inner/ClockHero";
@@ -24,6 +25,7 @@ export default function BookPage() {
         </div>
       </ClockHero>
       <WeekGrid />
+      <AppointmentCard />
       <TimeAnswers id="questions" title="About booking" items={CONTACT_FAQ} />
     </>
   );
