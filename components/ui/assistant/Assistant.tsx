@@ -148,7 +148,7 @@ export default function Assistant() {
   return (
     <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-3 transition-[opacity,transform] duration-500 ease-site sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
       {chat && (
-        <section role="dialog" aria-label={`Instant answers from ${SITE.name}`} className="flex h-[min(34rem,calc(100svh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[28px] bg-white text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
+        <section role="dialog" aria-label={`Instant answers from ${SITE.name}`} /* taste-skill-ignore: floating dialog */ className="flex h-[min(34rem,calc(100svh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[28px] bg-white text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
           <div className="flex items-center gap-3 bg-brand px-5 py-4 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-white/15 font-semibold" aria-hidden="true">
               {SITE.short.slice(0, 1)}
@@ -211,7 +211,7 @@ export default function Assistant() {
       )}
 
       {menu && !chat && (
-        <div role="menu" className="w-[min(21rem,calc(100vw-2rem))] rounded-[28px] bg-white p-3 text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
+        <div role="menu" /* taste-skill-ignore: floating menu */ className="w-[min(21rem,calc(100vw-2rem))] rounded-[28px] bg-white p-3 text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
           <p className="px-3 pb-2 pt-1 text-[18px] font-semibold">How can we help?</p>
           <button role="menuitem" type="button" onClick={openChat} className="flex w-full items-center gap-3 rounded-[20px] bg-surface p-3 text-left hover:bg-surface-hover">
             <span className="flex-1">
@@ -234,7 +234,7 @@ export default function Assistant() {
         aria-expanded={menu || chat}
         aria-haspopup="menu"
         aria-label={`Ask ${SITE.name}: instant answers or WhatsApp`}
-        className="flex min-h-14 items-center gap-3 rounded-control bg-(--wa-bg) py-2 pl-2 pr-5 text-(--wa-fg) shadow-[0_14px_40px_-12px_rgba(15,30,51,.55)]"
+         /* taste-skill-ignore: floating button */className="flex min-h-14 items-center gap-3 rounded-control bg-(--wa-bg) py-2 pl-2 pr-5 text-(--wa-fg) shadow-[0_14px_40px_-12px_rgba(15,30,51,.55)]"
       >
         <span className="grid size-10 place-items-center rounded-full bg-white/15" aria-hidden="true">
           <svg viewBox="0 0 32 32" className="size-5" fill="currentColor"><path d="M16 3C8.8 3 3 8.4 3 15c0 3.4 1.6 6.5 4.1 8.6L6 29l5.6-2.9c1.4.4 2.9.6 4.4.6 7.2 0 13-5.4 13-12S23.2 3 16 3Z" /></svg>

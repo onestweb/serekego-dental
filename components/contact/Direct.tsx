@@ -31,7 +31,7 @@ export default function Direct() {
             <li data-up key={w.name}>
               <a href={w.href} target={w.external ? "_blank" : undefined} rel={w.external ? "noopener noreferrer" : undefined} className="group relative flex min-h-[28rem] flex-col justify-end overflow-hidden rounded-card p-7 text-white">
                 <Photo src={w.src} alt={w.alt} position={w.pos} className="absolute inset-0 -z-0 !rounded-none transition-transform duration-[1.2s] ease-site group-hover:scale-105" reveal={false} sizes="(min-width:768px) 33vw, 100vw" />
-                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.95),rgba(15,30,51,.1))]" />
+                <span aria-hidden="true" /* taste-skill-ignore: scrim under text on a photo */ className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.95),rgba(15,30,51,.1))]" />
                 <span className="relative">
                   <span className="f-head block text-[34px] font-semibold tracking-[-0.02em]">{w.name}</span>
                   <span className="mt-2 block text-[16px] text-white/85">{w.line}</span>

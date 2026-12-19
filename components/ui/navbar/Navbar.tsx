@@ -47,7 +47,7 @@ export default function Navbar() {
           <nav
             aria-label="Main"
             className={`flex h-16 items-center justify-between gap-4 rounded-control pl-6 pr-2 transition-colors duration-500 ease-site ${
-              glass ? "bg-transparent text-white" : "bg-white text-foreground shadow-[0_12px_40px_-18px_rgba(15,30,51,.35)]"
+              glass ? "bg-transparent text-white" : "bg-white text-foreground shadow-[0_12px_40px_-18px_rgba(15,30,51,.35)]" // taste-skill-ignore: the sticky bar floats over the page
             }`}
           >
             <Link href="/" onClick={(e) => nav.go(e, "/")} className="text-[26px] leading-none" aria-label="Serekego Dental, home">

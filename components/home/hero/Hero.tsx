@@ -47,8 +47,8 @@ export default function Hero() {
     <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative isolate min-h-[100svh] overflow-hidden bg-header-background text-white">
       <ClockRing className="absolute inset-0 -z-10" />
       {/* a soft scrim behind the words so they read over any passing photo */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-36 bg-[linear-gradient(to_bottom,var(--header-background)_30%,transparent)]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 [background:radial-gradient(ellipse_42%_34%_at_50%_45%,rgba(15,30,51,.92),rgba(15,30,51,.55)_60%,transparent_85%)]" />
+      <div aria-hidden="true" /* taste-skill-ignore: shade behind the see-through navbar over video */ className="absolute inset-x-0 top-0 -z-10 h-36 bg-[linear-gradient(to_bottom,var(--header-background)_30%,transparent)]" />
+      <div aria-hidden="true" /* taste-skill-ignore: scrim behind the headline on video */ className="absolute inset-0 -z-10 [background:radial-gradient(ellipse_42%_34%_at_50%_45%,rgba(15,30,51,.92),rgba(15,30,51,.55)_60%,transparent_85%)]" />
 
       <div className="wrap flex min-h-[100svh] flex-col items-center justify-center pb-10 pt-32 text-center">
         <h1 id="hero-heading" className="text-[clamp(2.9rem,8.4vw,7.4rem)] leading-[0.95]">

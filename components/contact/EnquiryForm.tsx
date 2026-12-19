@@ -84,7 +84,7 @@ export default function EnquiryForm() {
       <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="relative min-h-[30rem] overflow-hidden rounded-card text-white">
           <Photo src="/photos/patient-chair-view.jpg" alt="A patient in the dental chair, seen from beside the dentist" className="absolute inset-0 !rounded-none" reveal={false} />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.95),rgba(15,30,51,.35))]" />
+          <div aria-hidden="true" /* taste-skill-ignore: scrim under text on a photo */ className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.95),rgba(15,30,51,.35))]" />
           <div className="relative flex h-full flex-col justify-end gap-6 p-8 sm:p-10">
             <a href={`tel:${SITE.phone.tel}`} className="f-head text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] hover:text-accent">
               {SITE.phone.display}

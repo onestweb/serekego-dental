@@ -20,7 +20,7 @@ export default function SectionHeading({ id, title, text, align = "left", tone =
   return (
     <div className={align === "split" ? "grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16" : "max-w-3xl"}>
       <H id={id} className={`relative text-[clamp(2.2rem,4.6vw,4rem)] ${tone === "dark" ? "text-foreground" : "text-white"}`}>
-        <span aria-hidden="true" className="mr-3 inline-block h-[0.62em] w-[0.62em] -translate-y-[0.02em] rounded-full border-[0.09em] border-accent align-baseline [background:conic-gradient(var(--accent)_0_25%,transparent_0)]" />
+        <span aria-hidden="true" /* taste-skill-ignore: hard-edged quarter clock dot, a drawn shape */ className="mr-3 inline-block h-[0.62em] w-[0.62em] -translate-y-[0.02em] rounded-full border-[0.09em] border-accent align-baseline [background:conic-gradient(var(--accent)_0_25%,transparent_0)]" />
         <SplitWords>{title}</SplitWords>
       </H>
       {text && (

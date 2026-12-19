@@ -120,7 +120,7 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with ${SITE.name} on WhatsApp (opens WhatsApp)`}
-        className={`group relative flex items-center justify-center bg-(--wa-bg) text-(--wa-fg) shadow-[0_10px_30px_-6px_color-mix(in_oklch,var(--wa-bg)_65%,transparent)] transition-transform duration-300 ease-site hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring active:scale-95 motion-reduce:transition-none ${SHAPES[STYLE.shape]} ${
+         /* taste-skill-ignore: floating button */className={`group relative flex items-center justify-center bg-(--wa-bg) text-(--wa-fg) shadow-[0_10px_30px_-6px_color-mix(in_oklch,var(--wa-bg)_65%,transparent)] transition-transform duration-300 ease-site hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring active:scale-95 motion-reduce:transition-none ${SHAPES[STYLE.shape]} ${
           STYLE.effect === "breathe" ? "wa-breathe" : ""
         }`}
       >
@@ -135,9 +135,6 @@ export default function WhatsAppButton() {
             <span aria-hidden="true" className={`wa-ring wa-ring-late pointer-events-none absolute inset-0 border-2 border-(--wa-bg) ${round}`} />
           </>
         )}
-
-        {/* A light sheen on the button itself */}
-        <span aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgb(255_255_255/0.18),transparent_55%)] ${round}`} />
 
         <span className="relative">
           <WhatsAppIcon />
