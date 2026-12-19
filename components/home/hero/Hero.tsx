@@ -65,7 +65,7 @@ export default function Hero() {
           {WHERE}
         </p>
         <div data-up className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href="/contact#book" variant="mint" size="lg">
+          <Button href="/book#book" variant="mint" size="lg">
             Book a time
           </Button>
           <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">

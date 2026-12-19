@@ -29,12 +29,12 @@ import { gsap, ScrollTrigger } from "@/components/ui/motion/motion";
    1. CONTENT
    ================================================================== */
 const PHOTOS = [
-  "/photos/dentist-patient-light-sm.jpg",
-  "/photos/surgery-room-team-sm.jpg",
-  "/photos/microscope-treatment-sm.jpg",
-  "/photos/dentist-loupes-sm.jpg",
-  "/photos/face-shield-exam-sm.jpg",
-  "/photos/hygienist-explaining-sm.jpg",
+  "/photos/family-xray-sm.jpg",
+  "/photos/xray-tall-2-sm.jpg",
+  "/photos/model-tall-sm.jpg",
+  "/photos/xray-held-sm.jpg",
+  "/photos/room-wide-sm.jpg",
+  "/photos/xray-desk-sm.jpg",
 ];
 const TIMES = [
   { t: "08:00", s: "Booked", mint: false },

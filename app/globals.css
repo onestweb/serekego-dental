@@ -89,3 +89,6 @@
 /* One vertical rhythm for every content section on this site: change it here, never per section. */
 :root { --section-y: clamp(5rem,12vw,10rem); }
 @utility py-section { padding-block: var(--section-y); }
+
+/* answers and panels that swap in place: a short rise, nothing more */
+@keyframes ask-in { from { opacity: 0; transform: translateY(14px); } }

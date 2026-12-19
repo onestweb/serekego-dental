@@ -29,10 +29,10 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Why patients choose Serekego";
 const REASONS = [
-  { short: "Your time", title: "Your own time", text: "You book a half-hour slot and keep it. No queue, no walking in and out.", src: "/photos/dentist-patient-light.jpg", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
-  { short: "One dentist", title: "One dentist, your whole visit", text: "The same dentist from the first question to the last check.", src: "/photos/dentist-loupes.jpg", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
-  { short: "Plain words", title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
-  { short: "Lasting care", title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/surgery-room-team.jpg", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
+  { short: "Your time", title: "Your own time", text: "You book a half-hour slot and keep it. No queue, no walking in and out.", src: "/photos/family-xray.jpg", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
+  { short: "One dentist", title: "One dentist, your whole visit", text: "The same dentist from the first question to the last check.", src: "/photos/xray-held.jpg", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
+  { short: "Plain words", title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/xray-desk.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
+  { short: "Lasting care", title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/xray-tall-2.jpg", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 

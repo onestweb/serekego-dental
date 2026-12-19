@@ -11,7 +11,7 @@
    stretch out from the left as they scroll into view. On wide screens
    a photo of the treatment follows the pointer while you are over a
    row, and the row's one-line summary slides open. Each row links to
-   that treatment on the treatments page.
+   that treatment on the Treatments on the clock page.
    Client references: kopp services "Vooban" (oversized figures, rows
    expanding horizontally) and "Paris by Emily" (cursor image reveal).
 
@@ -34,12 +34,12 @@ const TITLE = "The care we offer";
 const TEXT = "General dentistry for the whole family, from the first check-up to a full set of dentures.";
 const SHOW = ["check-up", "cleaning", "fillings", "extractions", "root-canal", "whitening"];
 const PHOTO: Record<string, { src: string; pos?: string }> = {
-  "check-up": { src: "/photos/face-shield-exam-sm.jpg", pos: "50% 35%" },
-  cleaning: { src: "/photos/hygienist-explaining-sm.jpg" },
-  fillings: { src: "/photos/dentist-loupes-sm.jpg" },
-  extractions: { src: "/photos/patient-chair-view-sm.jpg" },
-  "root-canal": { src: "/photos/microscope-treatment-sm.jpg", pos: "50% 30%" },
-  whitening: { src: "/photos/smile-photo-sm.jpg", pos: "50% 40%" },
+  "check-up": { src: "/photos/room-wide-sm.jpg", pos: "50% 35%" },
+  cleaning: { src: "/photos/xray-desk-sm.jpg" },
+  fillings: { src: "/photos/xray-held-sm.jpg" },
+  extractions: { src: "/photos/chair-check-sm.jpg" },
+  "root-canal": { src: "/photos/model-tall-sm.jpg", pos: "50% 30%" },
+  whitening: { src: "/photos/room-smile-sm.jpg", pos: "50% 40%" },
 };
 
 /* ==================================================================
@@ -84,7 +84,7 @@ export default function Services() {
           {items.map((t) => (
             <li key={t.id} data-row>
               <Link
-                href={`/treatments#${t.id}`}
+                href={`/clock#${t.id}`}
                 onPointerEnter={() => setOn(t.id)}
                 onFocus={() => setOn(t.id)}
                 onBlur={() => setOn(null)}
@@ -114,7 +114,7 @@ export default function Services() {
         </ul>
 
         <div className="mt-10">
-          <Button href="/treatments" variant="ghost">
+          <Button href="/clock" variant="ghost">
             All treatments
           </Button>
         </div>

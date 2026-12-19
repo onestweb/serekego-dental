@@ -8,7 +8,7 @@
    Four steps from booking to leaving with a plan. On wide screens a
    photo stays pinned on the left and changes as each step reaches the
    middle of the screen; on phones every step carries its own photo.
-   Ends with a link to the contact page.
+   Ends with a link to the Book a time page.
 
    Sections in this file:
      1. CONTENT
@@ -28,10 +28,10 @@ import { VISIT_STEPS } from "@/lib/content";
 const TITLE = "Your first visit";
 const TEXT = "What happens from the moment you book to the moment you leave.";
 const PHOTOS = [
-  { src: "/photos/smile-photo.jpg", alt: "A dentist taking a photo of a smiling patient's teeth", pos: "50% 35%" },
-  { src: "/photos/patient-chair-view.jpg", alt: "A patient settled in the chair before treatment", pos: "50% 50%" },
-  { src: "/photos/face-shield-exam.jpg", alt: "A dentist examining a patient's teeth", pos: "50% 30%" },
-  { src: "/photos/hygienist-explaining.jpg", alt: "A patient listening as her treatment is explained", pos: "40% 40%" },
+  { src: "/photos/room-smile.jpg", alt: "A dentist taking a photo of a smiling patient's teeth", pos: "50% 35%" },
+  { src: "/photos/chair-check.jpg", alt: "A patient settled in the chair before treatment", pos: "50% 50%" },
+  { src: "/photos/room-wide.jpg", alt: "A dentist examining a patient's teeth", pos: "50% 30%" },
+  { src: "/photos/xray-desk.jpg", alt: "A patient listening as her treatment is explained", pos: "40% 40%" },
 ];
 
 /* ==================================================================
@@ -75,7 +75,7 @@ export default function FirstVisit() {
                 <p className="mt-3 max-w-md text-[18px]">{s.text}</p>
                 {i === VISIT_STEPS.length - 1 && (
                   <div className="mt-8">
-                    <Button href="/contact">Contact the practice</Button>
+                    <Button href="/book">Contact the practice</Button>
                   </div>
                 )}
               </li>

@@ -31,7 +31,7 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ROOM = { src: "/photos/surgery-room-team.jpg", alt: "The treatment room: a dental chair, overhead light and instruments", pos: "45% 50%" };
+const ROOM = { src: "/photos/xray-tall-2.jpg", alt: "The treatment room: a dental chair, overhead light and instruments", pos: "45% 50%" };
 const BIO = [
   "Dr Serekego looks after patients of every age at the Medicyn Forum, from children's first check-ups to fillings, extractions and dentures.", // CONFIRM
   "Patients are seen at their booked time, with room in every appointment to ask questions.",

@@ -67,16 +67,17 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About the practice", href: "/#practice" },
-  { label: "Treatments", href: "/treatments" },
-  { label: "Contact", href: "/contact" },
+  { label: "Book a time", href: "/book" },
+  { label: "Treatments on the clock", href: "/clock" },
+  { label: "Room 204", href: "/room-204" },
 ] as const;
 
 export const FOOTER_LINKS: { label: string; href: string }[] = [
+  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Your first visit", href: "/#first-visit" },
-  { label: "Questions", href: "/#faq" },
+  { label: "Pick your time", href: "/book#book" },
+  { label: "How long you'll be", href: "/clock#on-the-clock" },
+  { label: "Hours and map", href: "/room-204#find-us" },
   { label: "Privacy", href: "/privacy" },
 ];
 

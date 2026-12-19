@@ -28,7 +28,7 @@ import { useNavbar } from "./useNavbar";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const CTA = { label: "Book a time", href: "/contact#book" };
+const CTA = { label: "Book a time", href: "/book#book" };
 
 /* ==================================================================
    2. NAVBAR
@@ -54,7 +54,7 @@ export default function Navbar() {
               <Logo tone={glass ? "light" : "dark"} />
             </Link>
             <ul className="hidden items-center gap-1 lg:flex">
-              {NAV_LINKS.filter((l) => l.href !== "/").map((l) => (
+              {NAV_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
@@ -127,7 +127,7 @@ function Sheet({ open, close, go, current }: { open: boolean; close: () => void;
           ))}
         </ul>
         <div className="mt-6 grid gap-3">
-          <Button href="/contact#book" variant="solid" size="lg" className="justify-between">
+          <Button href="/book#book" variant="solid" size="lg" className="justify-between">
             Book a time
           </Button>
           <a href={`tel:${SITE.phone.tel}`} tabIndex={open ? 0 : -1} className="px-3 text-[17px] text-muted">
