@@ -23,9 +23,8 @@
 export const SITE = {
   name: "Serekego Dental",
   short: "Serekego",
-  tagline: "Book your time. Skip the queue.",
-  description:
-    "Serekego Dental, Room 204, Medicyn Forum, 52 Bok Street, Welkom. Book a set time for your check-up, filling or extraction and skip the queue.",
+  tagline: "Request an appointment time that suits you.",
+  description: "Serekego Dental, Room 204, Medicyn Forum, 52 Bok Street, Welkom. Choose a preferred day and time, send your request and wait for the practice to confirm. Call 057 352 4716.",
   url: "https://serekego.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
 
@@ -52,11 +51,11 @@ export const SITE = {
     { days: "Sat", open: "08:00", close: "12:00" },
     { days: "Sun", closed: true },
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
 
   dentist: {
     name: "Dr Serekego", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
 
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
@@ -67,17 +66,19 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Book a time", href: "/book" },
-  { label: "Treatments on the clock", href: "/clock" },
-  { label: "Room 204", href: "/room-204" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Pick your time", href: "/book#book" },
-  { label: "How long you'll be", href: "/clock#on-the-clock" },
-  { label: "Hours and map", href: "/room-204#find-us" },
+  { label: "Finding Room 204", href: "/#building" },
+  { label: "Hours and map", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

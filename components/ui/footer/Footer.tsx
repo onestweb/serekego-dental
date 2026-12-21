@@ -26,8 +26,8 @@ import { copyright, scrollToTop, useYear } from "./footerTools";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const STATEMENT = "Your time is kept.";
-const ABOUT = "A general dental practice in the Medicyn Forum, Welkom, where every patient has a set time.";
+const STATEMENT = "See you in Room 204.";
+const ABOUT = "A dental practice in Room 204 of the Medicyn Forum, 52 Bok Street, Welkom.";
 
 /* ==================================================================
    2. FOOTER
@@ -39,7 +39,7 @@ export default function Footer() {
   const hours = [
     { d: "Monday to Friday", h: WEEK[0].closed ? "Closed" : `${WEEK[0].open} to ${WEEK[0].close}` },
     { d: "Saturday", h: WEEK[5].closed ? "Closed" : `${WEEK[5].open} to ${WEEK[5].close}` },
-    { d: "Sunday and public holidays", h: "Closed" },
+    { d: "Sunday", h: WEEK[6].closed ? "Closed" : `${WEEK[6].open} to ${WEEK[6].close}` },
   ];
 
   return (

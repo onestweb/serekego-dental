@@ -19,7 +19,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, revealWords, SplitWords, useGsap } from "@/components/ui/motion/motion";
-import { SITE, whatsappHref } from "@/components/ui/site";
+import { CTA, SITE } from "@/components/ui/site";
 import { salonNow } from "@/lib/hours";
 
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
@@ -27,8 +27,8 @@ type Props = { title?: string; text?: string; photo?: { src: string; alt: string
 const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 export default function BookingBand({
-  title = "Your time awaits",
-  text = "Choose a time that suits you and keep it. No queue, no guessing.",
+  title = "Which time suits you?",
+  text = "Tell us the day and the part of the day you prefer. Reception replies with a confirmed time.",
   photo = { src: "/photos/xray-held.webp", alt: "A dentist at work with magnifying loupes", pos: "60% 40%" },
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
@@ -70,11 +70,11 @@ export default function BookingBand({
           {text}
         </p>
         <div data-up className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button href={`tel:${SITE.phone.tel}`} variant="mint" size="lg">
+          <Button href={CTA.href} variant="mint" size="lg">
+              {CTA.label}
+            </Button>
+            <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
             Call {SITE.phone.display}
-          </Button>
-          <Button href={whatsappHref("Hi Serekego Dental, I'd like to book a time.")} external variant="light" size="lg">
-            WhatsApp us
           </Button>
         </div>
       </div>

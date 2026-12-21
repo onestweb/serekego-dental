@@ -36,16 +36,16 @@ import { SITE } from "@/components/ui/site";
    1. CONTENT
    ================================================================== */
 const KICKER = "Your dentist at Room 204, Medicyn Forum, Welkom";
-const HEADING = { line1: "Book your time.", line2: "Skip the queue." };
-const SUB = "A set time for every patient, so you spend it in the chair, not in the waiting room.";
+const HEADING = { line1: "Request a time", line2: "that suits you." };
+const SUB = "Choose the day and the part of the day you prefer. Reception replies with a confirmed time.";
 const PHOTOS = [
   { src: "family-xray", alt: "A dentist showing a father and daughter an X-ray", pos: "35% 40%" },
   { src: "chair-check", alt: "A dentist checking a patient's teeth", pos: "55% 50%" },
   { src: "room-smile", alt: "A patient smiling in the chair", pos: "50% 35%" },
   { src: "xray-held", alt: "A dentist holding up an X-ray", pos: "45% 40%" },
   { src: "model-tall", alt: "A dentist at work with a patient", pos: "50% 30%" },
-  { src: "xray-desk", alt: "A patient talked through her X-ray", pos: "40% 40%" },
-  { src: "room-wide", alt: "The treatment room", pos: "50% 35%" },
+  { src: "xray-desk", alt: "A patient talked through an X-ray", pos: "40% 40%" },
+  { src: "room-wide", alt: "A dentist examining a patient", pos: "50% 35%" },
   { src: "xray-screen", alt: "X-rays on the screen", pos: "50% 40%" },
   { src: "xray-tall", alt: "An X-ray held to the light", pos: "50% 40%" },
   { src: "xray-tall-2", alt: "A patient cared for in the surgery", pos: "50% 50%" },
@@ -178,8 +178,8 @@ export default function Hero() {
       </div>
 
       <div data-up className="wrap mt-2 flex flex-wrap justify-center gap-3">
-        <Button href="/book#book" variant="mint" size="lg">
-          Book a time
+        <Button href="/#book" variant="mint" size="lg">
+          Book an Appointment
         </Button>
         <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
           Call {SITE.phone.display}

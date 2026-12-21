@@ -3,7 +3,7 @@
 /* ==================================================================
    UP TO ROOM 204 (room-204 page)
    ------------------------------------------------------------------
-   <Building />  id="getting-there"
+   <Building />  id="building"
 
    The practice is upstairs in an office building, so this section
    draws the Medicyn Forum as a simple elevation: three floors, the
@@ -50,7 +50,7 @@ export default function Building() {
   const [x, y] = STEPS[s].at;
 
   return (
-    <section ref={ref} id="getting-there" aria-labelledby="build-h" className="py-section">
+    <section ref={ref} id="building" aria-labelledby="build-h" className="py-section">
       <div className="wrap">
         <h2 id="build-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
           Up to Room 204

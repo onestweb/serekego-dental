@@ -3,8 +3,8 @@
    ------------------------------------------------------------------
    Rendered by app/not-found.tsx.
 
-   A navy stage like the hero: the clock mark large with a line of wit
-   about being early, two buttons (home, contact) and the main links.
+   A navy stage like the hero: the clock mark large with two
+   buttons (home, booking) and the main links.
    ================================================================== */
 
 import Link from "next/link";
@@ -25,8 +25,8 @@ export default function NotFound() {
             <Button href="/" variant="mint">
               Back home
             </Button>
-            <Button href="/book" variant="light">
-              Contact the practice
+            <Button href="/#book" variant="light">
+              Book Appointment
             </Button>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[16px] text-white/75">

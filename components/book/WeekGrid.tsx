@@ -27,7 +27,7 @@ import { openWhatsApp } from "@/lib/wa";
    1. CONTENT
    ================================================================== */
 type Day = ReturnType<typeof nextOpenDays>[number];
-const REASONS = ["Check-up", "Toothache", "Filling", "Extraction", "Clean", "Something else"];
+const REASONS = ["Check-up", "Not sure, assessment please", "Toothache", "Broken tooth", "Missing teeth", "Clean", "Something else"];
 const PARTS = [
   { id: "Morning", from: 8 * 60, to: 11 * 60 },
   { id: "Midday", from: 11 * 60, to: 13.5 * 60 },
@@ -102,7 +102,7 @@ export default function WeekGrid() {
     if (!f.get("consent")) return setErr("Please tick the box so we may use your details to reply.");
     setErr("");
     const p = parts.find((x) => x.id === part)!;
-    openWhatsApp([`Hi ${SITE.name}, I'd like to book ${picked.label}, ${part.toLowerCase()} (${hm(p.from)} to ${hm(p.to)}).`, `For: ${reason}`, `Name: ${v("name")}`, `Number: ${v("phone")}`]);
+    openWhatsApp([`Hi ${SITE.name}, I'd like to request an appointment: ${picked.label}, ${part.toLowerCase()} (${hm(p.from)} to ${hm(p.to)}).`, `For: ${reason}`, `Name: ${v("name")}`, `Number: ${v("phone")}`]);
     setSent(true);
   };
 
@@ -111,9 +111,9 @@ export default function WeekGrid() {
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap max-w-[52rem]">
         <h2 id="book-h" className="text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
-          Book in three taps
+          Request an appointment
         </h2>
-        <p className="mt-3 max-w-md text-[17px] text-muted">Choose a day and a time of day. Reception sends you the exact time on WhatsApp.</p>
+        <p className="mt-3 max-w-md text-[17px] text-muted">Choose a day and a part of the day. Your appointment is set once reception replies with a confirmed time.</p>
 
         {sent ? (
           <div className="mt-10 rounded-[28px] bg-surface p-8 sm:p-12" role="status">

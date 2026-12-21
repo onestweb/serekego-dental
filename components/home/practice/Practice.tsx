@@ -3,20 +3,19 @@
 /* ==================================================================
    02 THE PRACTICE
    ------------------------------------------------------------------
-   <Practice />  id="practice" (nav: About the practice)
+   <Practice />  id="practice"
 
    Two clocks, side by side, run by the scroll. The section pins on
    every screen size and the scroll is the time passing:
-   - Left, on the pale card, a walk-in queue: from 08:00 both hands
-     keep spinning, a grey wedge of lost morning grows round the
-     face, the "waited" counter climbs past four hours and the
-     "now serving" ticket crawls up but never reaches your number.
-   - Right, on the navy card, your booked time: from 10:00 the minute
-     hand sweeps half the face, a mint arc fills the rim, it stops at
-     10:30 and a stamp lands: "Seen at 10:00. Home by 10:30."
-   The difference is the picture: one clock that never stops, one
-   that is finished early. Below the pin, a photo opens beside two
-   paragraphs on what the practice is and how it works.
+   - Left, on the pale card, what you ask for: the hands run from
+     08:00 to 12:00 and a wedge fills the morning, the part of the day
+     you prefer.
+   - Right, on the navy card, what reception answers: the hands move to
+     one exact time inside that morning, a mint ring closes round the
+     face and a stamp lands: "Confirmed".
+   It is an example of how a request becomes an appointment, not a
+   promise about waiting. Below the pin, a photo opens beside two
+   paragraphs on the practice.
    Reduced motion: no pin; both clocks show their final state.
 
    Sections in this file:
@@ -34,17 +33,17 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "A dental practice that runs on time";
-const QUEUE = { label: "A walk-in queue", from: 8, hours: 4.5, ticketFrom: 12, ticketTo: 31, yours: 47 };
-const BOOKED = { label: `Your time at ${SITE.short}`, from: 10, minutes: 30, stamp: "Seen at 10:00. Home by 10:30." };
+const TITLE = "You ask. We confirm the time.";
+const ASKED = { label: "You choose a part of the day", from: 8, to: 12, big: "Morning", small: "your preference" };
+const EXACT = { label: "Reception confirms the exact time", from: 8, at: 10, stamp: "Confirmed", waiting: "checking the diary", done: "your appointment" };
+const NOTE = "An example request.";
 const PARAS = [
-  `${SITE.name} is a general dental practice in the Medicyn Forum on Bok Street, in the middle of Welkom. Families, students and people working in town come to us for check-ups, fillings, extractions and everything in between.`,
-  "Every patient gets their own time. You choose it, we hold it, and the dentist sees you when you arrive, with time to explain what we find and what it costs before anything is done.",
+  `${SITE.name} is a general dental practice in Room 204 of the Medicyn Forum on Bok Street, in the middle of Welkom.`,
+  "Tell us when you are free and what brings you in. Your appointment is set once reception replies with a time. At the visit, the dentist examines you, explains what was found and answers your questions about the options and costs.",
 ];
 const PHOTO = { src: "/photos/model-tall.webp", alt: "A dentist examining a patient's teeth through a dental microscope", pos: "50% 30%" };
 
 /* Final states, also what reduced motion shows. */
-const fmtWait = (h: number) => `${Math.floor(h)} h ${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
 const fmtClock = (h: number) => `${String(Math.floor(h) % 12 || 12).padStart(2, "0")}:${String(Math.floor((h % 1) * 60 + 1e-6)).padStart(2, "0")}`;
 
 /* Wedge from one hour angle to another, as an SVG path on a 200 box. */
@@ -58,25 +57,26 @@ function wedge(fromDeg: number, toDeg: number, r = 84) {
 /* ==================================================================
    2. CLOCK FACE
    ------------------------------------------------------------------
-   kind "queue": grey wedge of waited time. kind "booked": mint arc on
-   the rim for the booked half hour. Hands are rotated by the scroll.
+   kind "asked": a wedge over the part of the day. kind "exact": a mint
+   ring that closes when the time is confirmed. The scroll turns the
+   hands.
    ================================================================== */
-function Face({ kind }: { kind: "queue" | "booked" }) {
-  const dark = kind === "booked";
+function Face({ kind }: { kind: "asked" | "exact" }) {
+  const dark = kind === "exact";
   const ink = dark ? "#ffffff" : "var(--foreground)";
-  const q = QUEUE.from * 30, endH = (QUEUE.from + QUEUE.hours) * 30;
+  const endH = (dark ? EXACT.at : ASKED.to) * 30;
   return (
     <svg viewBox="0 0 200 200" className="block w-full" aria-hidden="true">
       <circle cx="100" cy="100" r="94" fill={dark ? "#16294a" : "#ffffff"} />
-      {kind === "queue" && <path data-wedge d={wedge(q, endH)} fill="#cfd9e6" />}
-      {kind === "booked" && (
-        <circle data-arc cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round" pathLength={60} strokeDasharray="30 60" transform="rotate(-90 100 100)" />
+      {!dark && <path data-wedge d={wedge(ASKED.from * 30, endH)} fill="#bfe8d3" />}
+      {dark && (
+        <circle data-arc cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round" pathLength={60} strokeDasharray="60 60" transform="rotate(-90 100 100)" />
       )}
       {Array.from({ length: 60 }, (_, i) => (
         <line key={i} x1="100" y1={i % 5 ? 14 : 12} x2="100" y2={i % 5 ? 18 : 24} stroke={ink} strokeOpacity={i % 5 ? 0.3 : 0.85} strokeWidth={i % 5 ? 1.2 : 3} strokeLinecap="round" transform={`rotate(${i * 6} 100 100)`} />
       ))}
-      <line data-hour x1="100" y1="100" x2="100" y2="52" stroke={ink} strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: "100px 100px", transform: `rotate(${kind === "queue" ? endH : (BOOKED.from + BOOKED.minutes / 60) * 30}deg)` }} />
-      <line data-minute x1="100" y1="100" x2="100" y2="30" stroke={dark ? "var(--accent)" : "var(--brand)"} strokeWidth="4" strokeLinecap="round" style={{ transformOrigin: "100px 100px", transform: `rotate(${kind === "queue" ? (QUEUE.hours % 1) * 360 : BOOKED.minutes * 6}deg)` }} />
+      <line data-hour x1="100" y1="100" x2="100" y2="52" stroke={ink} strokeWidth="7" strokeLinecap="round" style={{ transformOrigin: "100px 100px", transform: `rotate(${endH}deg)` }} />
+      <line data-minute x1="100" y1="100" x2="100" y2="30" stroke={dark ? "var(--accent)" : "var(--brand)"} strokeWidth="4" strokeLinecap="round" style={{ transformOrigin: "100px 100px", transform: "rotate(0deg)" }} />
       <circle cx="100" cy="100" r="6" fill={ink} />
     </svg>
   );
@@ -93,36 +93,31 @@ export default function Practice() {
     gsap.from(root.querySelectorAll("[data-panel]"), { y: 60, autoAlpha: 0, duration: 1.1, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: root, start: "top 70%", once: true } });
 
     const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
-    const qHour = $<SVGLineElement>("[data-panel='queue'] [data-hour]"), qMin = $<SVGLineElement>("[data-panel='queue'] [data-minute]"), qWedge = $<SVGPathElement>("[data-wedge]");
-    const bHour = $<SVGLineElement>("[data-panel='booked'] [data-hour]"), bMin = $<SVGLineElement>("[data-panel='booked'] [data-minute]"), bArc = $<SVGCircleElement>("[data-arc]");
-    const qWait = $<HTMLElement>("[data-qwait]"), qNow = $<HTMLElement>("[data-qnow]"), qClock = $<HTMLElement>("[data-qclock]");
-    const bClock = $<HTMLElement>("[data-bclock]"), bLeft = $<HTMLElement>("[data-bleft]"), stamp = $<HTMLElement>("[data-stamp]");
-    const qPanel = $<HTMLElement>("[data-panel='queue']");
+    const aHour = $<SVGLineElement>("[data-panel='asked'] [data-hour]"), aMin = $<SVGLineElement>("[data-panel='asked'] [data-minute]"), aWedge = $<SVGPathElement>("[data-wedge]"), aClock = $<HTMLElement>("[data-aclock]");
+    const eHour = $<SVGLineElement>("[data-panel='exact'] [data-hour]"), eMin = $<SVGLineElement>("[data-panel='exact'] [data-minute]"), eArc = $<SVGCircleElement>("[data-arc]");
+    const eClock = $<HTMLElement>("[data-eclock]"), eNote = $<HTMLElement>("[data-enote]"), stamp = $<HTMLElement>("[data-stamp]");
 
     const stampIn = gsap.fromTo(stamp, { autoAlpha: 0, scale: 1.8, rotate: -18 }, { autoAlpha: 1, scale: 1, rotate: -7, duration: 0.45, ease: "back.out(2.2)", paused: true });
     let stamped = false;
+    const part = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
 
     const draw = (p: number) => {
-      // queue: four and a half hours across the whole scroll, and it never stops
-      const h = QUEUE.hours * p;
-      const hourDeg = (QUEUE.from + h) * 30;
-      qHour.style.transform = `rotate(${hourDeg}deg)`;
-      qMin.style.transform = `rotate(${h * 360}deg)`;
-      qWedge.setAttribute("d", h > 0.01 ? wedge(QUEUE.from * 30, hourDeg) : "M100 100 Z");
-      qWait.textContent = fmtWait(h);
-      qClock.textContent = fmtClock(QUEUE.from + h);
-      qNow.textContent = String(Math.round(QUEUE.ticketFrom + (QUEUE.ticketTo - QUEUE.ticketFrom) * p));
-      qPanel.style.setProperty("--shake", p > 0.7 ? `${Math.sin(p * 220) * (p - 0.7) * 6}deg` : "0deg");
-      // booked: the half hour runs in the first third, then stops
-      const b = Math.min(1, p / 0.33);
-      const m = BOOKED.minutes * b;
-      bHour.style.transform = `rotate(${(BOOKED.from + m / 60) * 30}deg)`;
-      bMin.style.transform = `rotate(${m * 6}deg)`;
-      bArc.setAttribute("stroke-dasharray", `${m.toFixed(2)} 60`);
-      bClock.textContent = fmtClock(BOOKED.from + m / 60);
-      bLeft.textContent = b < 1 ? `${Math.ceil(BOOKED.minutes - m)} min to go` : "Done";
-      if (p > 0.36 && !stamped) { stamped = true; stampIn.play(); }
-      if (p < 0.3 && stamped) { stamped = false; stampIn.reverse(); }
+      // asked: the morning fills in the first half of the scroll
+      const a = ASKED.from + (ASKED.to - ASKED.from) * part(p, 0, 0.48);
+      aHour.style.transform = `rotate(${a * 30}deg)`;
+      aMin.style.transform = `rotate(${(a % 1) * 360}deg)`;
+      aWedge.setAttribute("d", a - ASKED.from > 0.01 ? wedge(ASKED.from * 30, a * 30) : "M100 100 Z");
+      aClock.textContent = `${fmtClock(ASKED.from)} to ${fmtClock(a)}`;
+      // exact: then reception settles on one time inside it
+      const e = part(p, 0.45, 0.84);
+      const h = EXACT.from + (EXACT.at - EXACT.from) * e;
+      eHour.style.transform = `rotate(${h * 30}deg)`;
+      eMin.style.transform = `rotate(${(h % 1) * 360}deg)`;
+      eArc.setAttribute("stroke-dasharray", `${(60 * e).toFixed(2)} 60`);
+      eClock.textContent = e > 0 ? fmtClock(h) : "--:--";
+      eNote.textContent = e < 1 ? EXACT.waiting : EXACT.done;
+      if (e === 1 && !stamped) { stamped = true; stampIn.play(); }
+      if (e < 0.97 && stamped) { stamped = false; stampIn.reverse(); }
     };
     draw(0);
 
@@ -131,7 +126,7 @@ export default function Practice() {
       start: "top top",
       end: () => `+=${innerHeight * 1.6}`,
       pin: true,
-      refreshPriority: 2,
+      refreshPriority: 3, // first pin on the page, measured first
       anticipatePin: 1,
       scrub: 0.5,
       onUpdate: (self) => draw(self.progress),
@@ -152,44 +147,38 @@ export default function Practice() {
           </h2>
 
           <div className="mt-[clamp(1.5rem,5svh,3.5rem)] grid grid-cols-2 gap-[clamp(0.6rem,2vw,1.75rem)]">
-            {/* The walk-in queue */}
-            <div data-panel="queue" className="relative flex flex-col rounded-card bg-surface p-[clamp(0.9rem,2.5vw,2.25rem)] [transform:rotate(var(--shake,0deg))]">
-              <p className="text-[clamp(14px,1.6vw,1.35rem)] font-semibold text-muted">{QUEUE.label}</p>
+            {/* What you ask for */}
+            <div data-panel="asked" className="relative flex flex-col rounded-card bg-surface p-[clamp(0.9rem,2.5vw,2.25rem)]">
+              <p className="text-[clamp(14px,1.6vw,1.35rem)] font-semibold leading-tight text-muted">{ASKED.label}</p>
               <div className="mx-auto my-[clamp(0.75rem,3svh,2rem)] w-[min(100%,34svh,19rem)]">
-                <Face kind="queue" />
+                <Face kind="asked" />
               </div>
               <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-                <p className="f-head text-[clamp(1.5rem,min(4.2vw,5svh),3.6rem)] font-semibold leading-none tracking-[-0.04em] text-foreground tnum">
-                  <span data-qwait>{fmtWait(QUEUE.hours)}</span>
-                  <span className="mt-1 block text-[clamp(12px,1.2vw,15px)] font-normal tracking-normal text-muted">waited, and counting</span>
+                <p className="f-head text-[clamp(1.35rem,min(4.2vw,5svh),3.6rem)] font-semibold leading-none tracking-[-0.04em]">
+                  {ASKED.big}
+                  <span className="mt-1 block text-[clamp(12px,1.2vw,15px)] font-normal tracking-normal text-muted">{ASKED.small}</span>
                 </p>
-                <p className="text-[clamp(12px,1.2vw,15px)] leading-snug text-muted tnum">
-                  It&rsquo;s <span data-qclock className="font-semibold text-foreground">{fmtClock(QUEUE.from + QUEUE.hours)}</span>
-                  <br />
-                  Now serving <span data-qnow className="font-semibold text-foreground">{QUEUE.ticketTo}</span>, you&rsquo;re {QUEUE.yours}
+                <p data-aclock className="text-[clamp(12px,1.2vw,15px)] leading-snug text-muted tnum">
+                  {fmtClock(ASKED.from)} to {fmtClock(ASKED.to)}
                 </p>
               </div>
             </div>
 
-            {/* Your booked time */}
-            <div data-panel="booked" className="relative flex flex-col rounded-card bg-header-background p-[clamp(0.9rem,2.5vw,2.25rem)] text-white">
-              <p className="text-[clamp(14px,1.6vw,1.35rem)] font-semibold text-[#8fe0bb]">{BOOKED.label}</p>
+            {/* What reception confirms */}
+            <div data-panel="exact" className="relative flex flex-col rounded-card bg-header-background p-[clamp(0.9rem,2.5vw,2.25rem)] text-white">
+              <p className="text-[clamp(14px,1.6vw,1.35rem)] font-semibold leading-tight text-[#8fe0bb]">{EXACT.label}</p>
               <div className="relative mx-auto my-[clamp(0.75rem,3svh,2rem)] w-[min(100%,34svh,19rem)]">
-                <Face kind="booked" />
-                <p data-stamp className="absolute -right-1 bottom-0 max-w-[11ch] rounded-[14px] border-[3px] border-[#8fe0bb] bg-header-background px-2.5 py-1.5 text-center text-[clamp(11px,1.3vw,16px)] font-semibold uppercase leading-tight tracking-[0.04em] text-[#8fe0bb] [transform:rotate(-7deg)] sm:-right-4">
-                  {BOOKED.stamp}
+                <Face kind="exact" />
+                <p data-stamp className="absolute -right-1 bottom-0 rounded-[14px] border-[3px] border-[#8fe0bb] bg-header-background px-2.5 py-1.5 text-center text-[clamp(11px,1.3vw,16px)] font-semibold uppercase leading-tight tracking-[0.04em] text-[#8fe0bb] [transform:rotate(-7deg)] sm:-right-4">
+                  {EXACT.stamp}
                 </p>
               </div>
               <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-                <p className="f-head text-[clamp(1.5rem,min(4.2vw,5svh),3.6rem)] font-semibold leading-none tracking-[-0.04em] tnum">
-                  <span data-bclock>{fmtClock(BOOKED.from + BOOKED.minutes / 60)}</span>
-                  <span data-bleft className="mt-1 block text-[clamp(12px,1.2vw,15px)] font-normal tracking-normal text-white/70">Done</span>
+                <p className="f-head text-[clamp(1.35rem,min(4.2vw,5svh),3.6rem)] font-semibold leading-none tracking-[-0.04em] tnum">
+                  <span data-eclock>{fmtClock(EXACT.at)}</span>
+                  <span data-enote className="mt-1 block text-[clamp(12px,1.2vw,15px)] font-normal tracking-normal text-white/70">{EXACT.done}</span>
                 </p>
-                <p className="text-[clamp(12px,1.2vw,15px)] leading-snug text-white/70">
-                  {BOOKED.minutes} minutes,
-                  <br />
-                  kept
-                </p>
+                <p className="text-[clamp(12px,1.2vw,15px)] leading-snug text-white/70">{NOTE}</p>
               </div>
             </div>
           </div>
@@ -208,8 +197,8 @@ export default function Practice() {
               </p>
             ))}
             <div data-up className="mt-10 flex flex-wrap gap-3">
-              <Button href="/clock">See our treatments</Button>
-              <Button href="/room-204#find-us" variant="ghost">
+              <Button href="/treatments">See the treatments</Button>
+              <Button href="/#find-us" variant="ghost">
                 Find us
               </Button>
             </div>

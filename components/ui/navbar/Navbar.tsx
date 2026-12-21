@@ -6,32 +6,27 @@
    Rendered once in app/layout.tsx.
 
    Desktop: a floating pill inset from the edges, the logo on the
-   left, links in the middle and a live "open now" clock dot beside
+   left, links in the middle and a clock dot with today's hours beside
    the "Book a time" button. Over the hero it is see-through glass-free
    white text on the dark scene; after scrolling it turns solid white.
    Phone: a round menu button opens a sheet that rises from the
    bottom, with large links and the phone number within thumb reach.
 
    Sections in this file:
-     1. CONTENT
-     2. NAVBAR
-     3. SHEET (phone menu)
+     1. NAVBAR
+     2. SHEET (phone menu)
    ================================================================== */
 
 import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { Logo } from "@/components/ui/brand/Logo";
 import { useOpenState } from "@/components/ui/openstatus/useOpenState";
-import { NAV_LINKS, SITE } from "@/components/ui/site";
+import DemoBar from "@/components/ui/demo/DemoBar";
+import { CTA, NAV_LINKS, SITE } from "@/components/ui/site";
 import { useNavbar } from "./useNavbar";
 
 /* ==================================================================
-   1. CONTENT
-   ================================================================== */
-const CTA = { label: "Book a time", href: "/book#book" };
-
-/* ==================================================================
-   2. NAVBAR
+   1. NAVBAR
    ================================================================== */
 export default function Navbar() {
   const nav = useNavbar({ transparentOverHero: true, compactAt: 24, hideOnScroll: true });
@@ -43,6 +38,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden && !nav.menuOpen ? "-translate-y-[120%]" : ""}`}
       >
+        <DemoBar />
         <div className={`wrap transition-[padding] duration-500 ease-site ${nav.compact ? "pt-3" : "pt-5"}`}>
           <nav
             aria-label="Main"
@@ -104,7 +100,7 @@ export default function Navbar() {
 }
 
 /* ==================================================================
-   3. SHEET (phone menu)
+   2. SHEET (phone menu)
    ================================================================== */
 function Sheet({ open, close, go, current }: { open: boolean; close: () => void; go: ReturnType<typeof useNavbar>["go"]; current: ReturnType<typeof useNavbar>["current"] }) {
   return (
@@ -127,8 +123,8 @@ function Sheet({ open, close, go, current }: { open: boolean; close: () => void;
           ))}
         </ul>
         <div className="mt-6 grid gap-3">
-          <Button href="/book#book" variant="solid" size="lg" className="justify-between">
-            Book a time
+          <Button href={CTA.href} variant="solid" size="lg" className="justify-between">
+            {CTA.label}
           </Button>
           <a href={`tel:${SITE.phone.tel}`} tabIndex={open ? 0 : -1} className="px-3 text-[17px] text-muted">
             Or call <span className="font-semibold text-foreground">{SITE.phone.display}</span>

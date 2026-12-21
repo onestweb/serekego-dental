@@ -5,7 +5,7 @@
    ------------------------------------------------------------------
    <ClockHero title="..." text="..." />
 
-   Serekego's promise is time: book it, skip the queue. Every inner
+   The logo is a clock, so every inner
    page opens on navy with a large clock face on the right that shows
    the real time in Welkom. Its hands sweep round to now on load, and
    the practice's working day (08:00 to 17:00) is drawn as a mint arc
@@ -62,7 +62,7 @@ export default function ClockHero({ title, text, children }: Props) {
       const len = day.getTotalLength();
       gsap.fromTo(day, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, delay: 0.3, ease: "power2.inOut" });
     }
-    gsap.from(root.querySelectorAll("[data-hand]"), { rotate: "-=360", transformOrigin: "150px 150px", duration: 1.8, ease: "expo.out", delay: 0.2 });
+    gsap.from(root.querySelectorAll("[data-hand]"), { rotate: -360, svgOrigin: "150 150", duration: 1.8, ease: "expo.out", delay: 0.2 });
   });
 
   return (
@@ -95,11 +95,11 @@ export default function ClockHero({ title, text, children }: Props) {
             return <line key={h} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,255,255,.55)" strokeWidth={h % 3 ? 2 : 4} strokeLinecap="round" />;
           })}
           <path data-day d={arc(8, 17)} fill="none" stroke="var(--accent)" strokeWidth="10" strokeLinecap="round" />
-          <g data-hand style={{ transform: `rotate(${hourDeg}deg)`, transformOrigin: "150px 150px" }}>
-            <line x1="150" y1="150" x2="150" y2="88" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+          <g data-hand>
+            <line x1="150" y1="150" x2="150" y2="88" stroke="#fff" strokeWidth="7" strokeLinecap="round" transform={`rotate(${hourDeg} 150 150)`} />
           </g>
-          <g data-hand style={{ transform: `rotate(${minDeg}deg)`, transformOrigin: "150px 150px" }}>
-            <line x1="150" y1="150" x2="150" y2="52" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" />
+          <g data-hand>
+            <line x1="150" y1="150" x2="150" y2="52" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" transform={`rotate(${minDeg} 150 150)`} />
           </g>
           <circle cx="150" cy="150" r="7" fill="#fff" />
         </svg>
