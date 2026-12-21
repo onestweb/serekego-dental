@@ -21,7 +21,6 @@ import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { Logo } from "@/components/ui/brand/Logo";
 import { useOpenState } from "@/components/ui/openstatus/useOpenState";
-import DemoBar from "@/components/ui/demo/DemoBar";
 import { CTA, NAV_LINKS, SITE } from "@/components/ui/site";
 import { useNavbar } from "./useNavbar";
 
@@ -38,7 +37,6 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden && !nav.menuOpen ? "-translate-y-[120%]" : ""}`}
       >
-        <DemoBar />
         <div className={`wrap transition-[padding] duration-500 ease-site ${nav.compact ? "pt-3" : "pt-5"}`}>
           <nav
             aria-label="Main"

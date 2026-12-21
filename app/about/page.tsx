@@ -5,6 +5,7 @@ import Approach from "@/components/about/Approach";
 import BookingBand from "@/components/home/booking/BookingBand";
 import Dentist from "@/components/home/dentist/Dentist";
 import ClockHero from "@/components/inner/ClockHero";
+import Team from "@/components/samples/Team";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -16,6 +17,7 @@ export default function AboutPage() {
     <>
       <ClockHero title="About the practice" text="Who you will see in Room 204, and how a visit runs from your first question to your next step." />
       <Dentist />
+      <Team />
       <Approach />
       <BookingBand />
     </>
