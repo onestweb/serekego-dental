@@ -6,7 +6,7 @@
    page and metadata all read from here.
 
    TO CONFIRM before launch (search the code for CONFIRM):
-     - WhatsApp number (the landline is used as a stand-in for the demo)
+     - WhatsApp number (onestweb's own number is used for the demo)
      - opening hours (typical practice hours are used for the demo)
      - email address, dentist's full name and qualifications
      - which treatments the practice offers (lib/content.ts)
@@ -41,7 +41,7 @@ export const SITE = {
   phone: { display: "057 352 4716", tel: "+27573524716" },
   email: "reception@serekegodental.co.za", // CONFIRM: demo address
   whatsapp: {
-    number: "27573524716", // CONFIRM: demo uses the landline; swap for the practice's WhatsApp number
+    number: "27672993797", // DEMO: onestweb's own number, so no message reaches the practice. CONFIRM the practice's before launch (was 27573524716)
     message: "Hi Serekego Dental, I have a question.",
   },
 
