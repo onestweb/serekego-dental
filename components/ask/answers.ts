@@ -1,10 +1,16 @@
 /* ==================================================================
-   ANSWERS (what the assistant may say)
+   BUILT-IN ANSWERS (safety first, and the backup for the AI)
    ------------------------------------------------------------------
-   Runs in the visitor's browser. There is no AI service, server or CRM:
-   a typed question is matched to this website's own facts (site.ts and
-   lib/content.ts), in English or Afrikaans. What it can't answer goes
-   to the practice on WhatsApp, with the question already written out.
+   Runs in the visitor's browser: a typed question is matched to this
+   website's own facts (site.ts and lib/content.ts), in English or
+   Afrikaans. What it can't answer goes to the practice on WhatsApp,
+   with the question already written out.
+
+   AskWidget.tsx shows these answers itself when they are marked fixed
+   (emergencies, pain, medicine, booking, prices, medical aid), and the
+   question then never leaves the browser. Everything else goes to the
+   AI, and the answer here is used when the AI is slow, down or over its
+   daily limit.
 
    This file is identical on every dentist site.
 
@@ -32,7 +38,7 @@ import { EXAM_NOTE, HOME_FAQ, HOURS_LINE, TREATMENT_FAQ, TREATMENTS } from "@/li
 export type AskLang = "en" | "af";
 /** Buttons under an answer. wa carries the visitor's question to WhatsApp. */
 export type AskAction = "call" | "emergency" | "wa" | "maps" | "treatments" | "book";
-export type AskReply = { text: string; actions?: AskAction[]; lead?: boolean };
+export type AskReply = { text: string; actions?: AskAction[]; lead?: boolean; /** Always said word for word, never by the AI. */ fixed?: boolean };
 
 /* ==================================================================
    2. WORDS
@@ -135,6 +141,11 @@ export function guessLang(q: string, now: AskLang): AskLang {
 /** team: every dentist's name, where the practice has more than one. */
 export function answer(question: string, lang: AskLang, team: string[] = [SITE.dentist.name]): AskReply {
   const q = question.trim();
+  const reply = pick(q, lang, team);
+  return { ...reply, fixed: [EMERGENCY, ADVICE, WORRY, PAIN, CHANGE, AID, PRICE].some((re) => re.test(q)) || !!reply.lead };
+}
+
+function pick(q: string, lang: AskLang, team: string[]): AskReply {
   const af = lang === "af";
   const say = (en: string, afr: string, actions?: AskAction[], lead?: boolean): AskReply => ({ text: af ? afr : en, actions, lead });
   const reach: AskAction[] = PHONE_READY ? ["call"] : ["wa"];

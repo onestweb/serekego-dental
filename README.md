@@ -10,7 +10,7 @@ npm run dev      # http://localhost:3000
 npm run build    # static site in out/
 ```
 
-There is no backend: the request form and the assistant hand off to WhatsApp.
+There is no CRM: the request form and the assistant hand off to WhatsApp. Typed chat questions are answered by the shared chat Worker (`onestweb/chat-worker`, this practice's file in `knowledge/`); `components/ask/answers.ts` holds the fixed safety answers and the backup.
 
 ## Pages
 
