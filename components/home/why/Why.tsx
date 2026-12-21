@@ -5,13 +5,14 @@
    ------------------------------------------------------------------
    <Why />  id="why"
 
-   Full screen, one reason at a time. On wide screens the section pins
+   Full screen, one reason at a time. On every screen size the section pins
    and fills the screen with a photo; each next reason opens as a
    circle growing from the middle of the page (like a clock face
    opening) over the one before, with its title set very large in
    white and its sentence underneath. A row of four short labels along
-   the bottom shows where you are. On phones and under reduced motion
-   the reasons are full-width photos, one under the other.
+   the bottom shows where you are (on phones only the current label
+   is spelled out). Under reduced motion the reasons are full-width
+   photos, one under the other.
    Client references: kopp heroes "United Carriers circular reveal",
    testimonials "Masked panels".
 
@@ -34,7 +35,7 @@ const REASONS = [
   { short: "Plain words", title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/xray-desk.jpg", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
   { short: "Lasting care", title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/xray-tall-2.jpg", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
 ];
-const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
+const ALL = "(min-width: 1px)"; // every size; reduced motion never reaches here (useGsap)
 
 /* ==================================================================
    2. SECTION
@@ -47,7 +48,7 @@ export default function Why() {
 
   useGsap(ref, (root) => {
     const mm = gsap.matchMedia();
-    mm.add(DESKTOP, () => {
+    mm.add(ALL, () => {
       setPinned(true);
       let tl: gsap.core.Timeline | undefined;
       // Build the pin only after React has switched the layout to full screen,
@@ -62,6 +63,7 @@ export default function Why() {
               start: "top top",
               end: () => `+=${innerHeight * (n - 0.5)}`,
               pin: true,
+              refreshPriority: 3, // measured first: the pins below sit after its spacer
               scrub: 0.5,
               onUpdate: (s) => setActive(Math.min(n - 1, Math.round(s.progress * (n - 1)))),
             },
@@ -87,7 +89,7 @@ export default function Why() {
   return (
     <section ref={ref} id="why" aria-labelledby="why-h" className="bg-header-background text-white">
       <div data-stage className={`relative ${pinned ? "h-svh overflow-hidden" : "wrap py-section"}`}>
-        <h2 id="why-h" className={pinned ? "absolute left-[var(--gutter)] top-28 z-20 text-[18px] font-semibold text-[#8fe0bb]" : "text-[clamp(2.2rem,7vw,3.2rem)] tracking-[-0.03em]"}>
+        <h2 id="why-h" className={pinned ? "absolute left-[var(--gutter)] top-24 z-20 sm:top-28 text-[18px] font-semibold text-[#8fe0bb]" : "text-[clamp(2.2rem,7vw,3.2rem)] tracking-[-0.03em]"}>
           {TITLE}
         </h2>
 
@@ -97,19 +99,19 @@ export default function Why() {
               <Image src={r.src} alt={r.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: r.pos }} />
               <div aria-hidden="true" /* taste-skill-ignore: neutral scrim under text on a photo */ className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(15,30,51,.25),rgba(15,30,51,.8))]" />
               <div className={`absolute inset-x-0 ${pinned ? "top-1/2 -translate-y-1/2 text-center" : "bottom-0 p-7"}`}>
-                <h3 className={`mx-auto ${pinned ? "max-w-[15ch] text-[clamp(3.4rem,7.6vw,7.6rem)] leading-[0.92] tracking-[-0.045em]" : "text-[clamp(2rem,8vw,2.6rem)] leading-[1] tracking-[-0.03em]"}`}>{r.title}</h3>
-                <p className={`mx-auto mt-5 max-w-md text-white/90 ${pinned ? "text-[20px]" : "text-[17px]"}`}>{r.text}</p>
+                <h3 className={`mx-auto ${pinned ? "max-w-[15ch] px-5 text-[clamp(2.7rem,min(7.6vw,9svh),7.6rem)] leading-[0.92] tracking-[-0.045em]" : "text-[clamp(2rem,8vw,2.6rem)] leading-[1] tracking-[-0.03em]"}`}>{r.title}</h3>
+                <p className={`mx-auto mt-5 max-w-md text-white/90 ${pinned ? "px-6 text-[clamp(17px,2.4vw,20px)]" : "text-[17px]"}`}>{r.text}</p>
               </div>
             </li>
           ))}
         </ul>
 
         {pinned && (
-          <ol aria-hidden="true" className="absolute inset-x-0 bottom-10 z-20 mx-auto flex w-max gap-[clamp(1.5rem,4vw,3.5rem)] text-[15px] font-semibold">
+          <ol aria-hidden="true" className="absolute inset-x-0 bottom-24 z-20 mx-auto flex w-max gap-[clamp(0.9rem,4vw,3.5rem)] text-[15px] font-semibold">
             {REASONS.map((r, i) => (
               <li key={r.short} className={`flex items-center gap-2.5 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-45"}`}>
                 <span className={`size-2.5 rounded-full transition-colors duration-500 ${i <= active ? "bg-[#8fe0bb]" : "bg-white/50"}`} />
-                {r.short}
+                <span className={i === active ? "" : "max-sm:hidden"}>{r.short}</span>
               </li>
             ))}
           </ol>

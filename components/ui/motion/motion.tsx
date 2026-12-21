@@ -32,6 +32,8 @@ import { Fragment, useEffect, useRef, useState, type DependencyList, type RefObj
 import { MOTION, type HeadingStyle } from "./preset";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: the address bar showing or hiding must not re-measure pinned sections mid-scroll.
+if (typeof window !== "undefined") ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger };
 
