@@ -7,23 +7,22 @@
      import Hero from "@/components/home/hero/Hero";
      <Hero />   first on the home page
 
-   Laid out like the Ngwasheng hero (light ground, solid white navbar,
-   a centred promise with the buttons under it), with the client's
-   Framer reference "Arc Flow Gallery" around it: a ring of square
-   practice photos, overlapping like the hours on a clock face, with
-   the promise in the middle.
-   - On load the photos fly out from the centre to their place.
-   - The ring turns slowly by itself, like a second hand.
-   - Scrolling turns it faster; the quicker the scroll, the more each
-     photo leans into the turn, then it settles again.
-   - On phones the ring is a tall oval, so the photos pass above and
-     below the words; the same motion runs on every screen size.
+   Built like the Ngwasheng hero (navy stage, the promise centred,
+   a moving row of photos under it, the buttons below) with the
+   client's Framer reference "Arc Flow Gallery" as the row:
+   1. On load the practice photos sit in one small stack,
+   2. fan out into a turning ring (a clock face),
+   3. then open into a curved carousel: a row of tall photos seen
+      from inside a cylinder, larger and turned in at the edges,
+      flat and facing you in the middle, gliding sideways forever.
+   Scrolling speeds the row up for a moment (the faster the scroll,
+   the faster it runs), the same on every screen size.
    One loop on GSAP's ticker places every photo (transform only).
-   Reduced motion: the ring stands still, already in place.
+   Reduced motion: no intro; the row stands still.
 
    Sections in this file:
      1. CONTENT
-     2. RING
+     2. CURVED ROW
      3. SECTION
    ================================================================== */
 
@@ -36,80 +35,88 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const KICKER = "Dentist in Welkom · Room 204, Medicyn Forum";
+const KICKER = "Your dentist at Room 204, Medicyn Forum, Welkom";
 const HEADING = { line1: "Book your time.", line2: "Skip the queue." };
 const SUB = "A set time for every patient, so you spend it in the chair, not in the waiting room.";
 const PHOTOS = [
-  { src: "family-xray", pos: "35% 40%" },
-  { src: "xray-held", pos: "45% 40%" },
-  { src: "room-smile", pos: "50% 35%" },
-  { src: "xray-desk", pos: "40% 40%" },
-  { src: "chair-check", pos: "50% 50%" },
-  { src: "model-tall", pos: "50% 30%" },
-  { src: "xray-screen", pos: "50% 40%" },
-  { src: "room-wide", pos: "50% 35%" },
-  { src: "xray-tall", pos: "50% 40%" },
-  { src: "xray-tall-2", pos: "50% 50%" },
+  { src: "family-xray", alt: "A dentist showing a father and daughter an X-ray", pos: "35% 40%" },
+  { src: "chair-check", alt: "A dentist checking a patient's teeth", pos: "55% 50%" },
+  { src: "room-smile", alt: "A patient smiling in the chair", pos: "50% 35%" },
+  { src: "xray-held", alt: "A dentist holding up an X-ray", pos: "45% 40%" },
+  { src: "model-tall", alt: "A dentist at work with a patient", pos: "50% 30%" },
+  { src: "xray-desk", alt: "A patient talked through her X-ray", pos: "40% 40%" },
+  { src: "room-wide", alt: "The treatment room", pos: "50% 35%" },
+  { src: "xray-screen", alt: "X-rays on the screen", pos: "50% 40%" },
+  { src: "xray-tall", alt: "An X-ray held to the light", pos: "50% 40%" },
+  { src: "xray-tall-2", alt: "A patient cared for in the surgery", pos: "50% 50%" },
 ];
-const COUNT = 16; // photos on the ring (the ten above, repeated)
-const IDLE = 0.035; // turns per second on its own
+const COUNT = 12; // cards on the row (the photos above, repeated)
+const SPEED = 42; // px per second, right to left
+const W = "clamp(132px,16vw,250px)"; // one card's width; cards are 4:5
 
 /* ==================================================================
-   2. RING
+   2. CURVED ROW
    ================================================================== */
-function Ring() {
+function CurvedRow() {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const host = ref.current;
-    if (!host) return;
-    const cards = Array.from(host.querySelectorAll<HTMLElement>("[data-card]"));
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const tilts = cards.map((_, i) => ((i * 37) % 11) - 5); // a fixed, uneven lean per photo
-    let angle = -Math.PI / 2, spread = still ? 1 : 0, lean = 0, lastScroll = 0;
-
-    const size = () => {
-      const w = host.clientWidth, h = host.clientHeight;
-      const phone = w < 640;
-      return { rx: phone ? w * 0.6 : Math.min(w * 0.4, 640), ry: phone ? h * 0.42 : Math.min(h * 0.38, 360) };
-    };
-    let dims = size();
-    const ro = new ResizeObserver(() => (dims = size()));
-    ro.observe(host);
+    const row = ref.current;
+    if (!row) return;
+    const cards = Array.from(row.querySelectorAll<HTMLElement>("[data-card]"));
+    const n = cards.length;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // intro: fan 0 = one stack, 1 = ring;  open 0 = ring, 1 = curved row
+    const s = { fan: still ? 1 : 0, open: still ? 1 : 0 };
+    let offset = 0, spin = 0, boost = 0;
 
     const place = () => {
-      cards.forEach((c, i) => {
-        const a = angle + (i / cards.length) * Math.PI * 2;
-        const x = Math.cos(a) * dims.rx * spread;
-        const y = Math.sin(a) * dims.ry * spread;
-        const r = tilts[i] + lean * (i % 2 ? 1 : 0.7);
-        c.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${(0.4 + spread * 0.6).toFixed(3)})`;
-        // photos lower down sit in front, like a ring seen from slightly above
-        c.style.zIndex = String(Math.round(Math.sin(a) * 50 + 50));
+      const width = row.clientWidth, height = row.clientHeight;
+      const w = cards[0].offsetWidth;
+      const step = w + Math.max(8, w * 0.05);
+      const loop = step * n;
+      const ringR = Math.min(height * 0.34, width * 0.4);
+      const e = gsap.parseEase("power3.inOut")(s.open);
+      cards.forEach((el, i) => {
+        // the row
+        let x = (i * step - offset) % loop;
+        if (x < 0) x += loop;
+        x -= loop / 2 - width / 2 + w / 2;
+        const c = (x + w / 2 - width / 2) / (width / 2); // -1 left edge, 0 middle, 1 right edge
+        const d = Math.min(Math.abs(c), 1.5);
+        // the ring (and the stack, at fan 0)
+        const a = spin + (i / n) * Math.PI * 2;
+        const rx = width / 2 - w / 2 + Math.cos(a) * ringR * s.fan + (1 - s.fan) * (i % 3) * 3;
+        const ry = Math.sin(a) * ringR * s.fan - (1 - s.fan) * (i % 4) * 3;
+        const tx = rx + (x - rx) * e, ty = ry * (1 - e);
+        const rot = -c * 30 * e;
+        const sc = 0.42 + (1 + d * 0.28 - 0.42) * e;
+        el.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotateY(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        el.style.zIndex = String(e > 0.5 ? 100 - Math.round(d * 40) : Math.round(Math.sin(a) * 40 + 50));
       });
     };
+
     place();
-    if (still) return () => ro.disconnect();
+    addEventListener("resize", place);
+    if (still) return () => removeEventListener("resize", place);
 
-    // fly out from the centre
-    const state = { v: 0 };
-    const intro = gsap.to(state, { v: 1, duration: 1.8, delay: 0.2, ease: "expo.out", onUpdate: () => { spread = state.v; } });
+    const intro = gsap.timeline({ delay: 0.5 })
+      .to(s, { fan: 1, duration: 1.3, ease: "expo.out" })
+      .to(s, { open: 1, duration: 1.5, ease: "none" }, "+=0.5");
 
-    // scroll: turns the ring, and the speed of the scroll leans the photos
+    // scroll: a burst of speed in the scroll's direction
     const st = ScrollTrigger.create({
-      trigger: host,
-      start: "top top",
+      trigger: row,
+      start: "top bottom",
       end: "bottom top",
-      onUpdate: (self) => {
-        angle += (self.progress - lastScroll) * Math.PI * 1.2;
-        lastScroll = self.progress;
-        lean = gsap.utils.clamp(-14, 14, self.getVelocity() / 140);
-      },
+      onUpdate: (self) => { boost = gsap.utils.clamp(-900, 900, self.getVelocity() * 0.5); },
     });
 
-    const tick = (_t: number, dt: number) => {
-      angle += (Math.min(dt, 50) / 1000) * IDLE * Math.PI * 2;
-      lean *= 0.9;
+    const tick = (_t: number, delta: number) => {
+      const dt = Math.min(delta, 64) / 1000;
+      spin += dt * 0.6 * (1 - s.open);
+      offset += (SPEED + boost) * dt * s.open;
+      boost *= 0.93;
       place();
     };
     gsap.ticker.add(tick);
@@ -117,17 +124,17 @@ function Ring() {
       gsap.ticker.remove(tick);
       intro.kill();
       st.kill();
-      ro.disconnect();
+      removeEventListener("resize", place);
     };
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
+    <div ref={ref} className="relative w-full [perspective:1000px]" style={{ height: `calc(${W} * 1.25 * 1.4)` }}>
       {Array.from({ length: COUNT }, (_, i) => {
         const p = PHOTOS[i % PHOTOS.length];
         return (
-          <div key={i} data-card className="absolute left-1/2 top-1/2 aspect-square w-[clamp(78px,10.5vw,170px)] overflow-hidden rounded-[10px] will-change-transform">
-            <Image src={`/photos/${p.src}-sm.jpg`} alt="" fill sizes="170px" className="object-cover" style={{ objectPosition: p.pos }} priority={i < 6} />
+          <div key={i} data-card className="absolute left-0 top-1/2 aspect-[4/5] overflow-hidden rounded-[6px] will-change-transform" style={{ width: W, marginTop: `calc(${W} * 1.25 / -2)` }}>
+            <Image src={`/photos/${p.src}-sm.jpg`} alt={i < PHOTOS.length ? p.alt : ""} fill priority={i < 6} sizes="250px" className="object-cover" style={{ objectPosition: p.pos }} />
           </div>
         );
       })}
@@ -142,38 +149,38 @@ export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
-    const tl = gsap.timeline({ delay: 0.35 });
-    tl.add(revealWords(root.querySelectorAll("[data-word]")), 0).add(revealUp(root.querySelectorAll("[data-up]")), 0.4);
-    gsap.to(root.querySelector("[data-words]"), { yPercent: 14, autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 } });
+    const tl = gsap.timeline({ delay: 0.1 });
+    tl.add(revealWords(root.querySelectorAll("[data-word]")), 0.1).add(revealUp(root.querySelectorAll("[data-up]")), 0.35);
   });
 
   return (
-    <section ref={ref} id="hero" data-tone="light" aria-labelledby="hero-heading" className="relative isolate h-[100svh] min-h-[40rem] overflow-hidden bg-surface">
-      <Ring />
-      <div className="wrap relative z-[200] flex h-full flex-col items-center justify-center pt-16 text-center">
-        <div data-words className="max-w-[74vw] sm:max-w-[40rem]">
-          <p data-up className="text-[clamp(13px,1.2vw,15px)] font-semibold text-brand">
-            {KICKER}
-          </p>
-          <h1 id="hero-heading" className="mt-4 text-[clamp(2.3rem,5vw,5rem)] leading-[0.98] tracking-[-0.04em]">
-            <SplitWords>{HEADING.line1}</SplitWords>
-            <br />
-            <span className="text-brand">
-              <SplitWords>{HEADING.line2}</SplitWords>
-            </span>
-          </h1>
-          <p data-up className="mx-auto mt-5 max-w-md text-[clamp(15px,1.4vw,18px)] text-muted">
-            {SUB}
-          </p>
-          <div data-up className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/book#book" size="lg">
-              Book a time
-            </Button>
-            <Button href={`tel:${SITE.phone.tel}`} variant="ghost" size="lg">
-              Call {SITE.phone.display}
-            </Button>
-          </div>
-        </div>
+    <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-header-background pb-12 pt-32 text-white">
+      <div className="wrap text-center">
+        <p data-up className="text-[clamp(14px,1.3vw,17px)] font-semibold text-[#8fe0bb]">
+          {KICKER}
+        </p>
+        <h1 id="hero-heading" className="mt-3 text-[clamp(2.4rem,5.4vw,5.4rem)] leading-[0.98] tracking-[-0.04em]">
+          <SplitWords>{HEADING.line1}</SplitWords> <br className="sm:hidden" />
+          <span className="text-accent">
+            <SplitWords>{HEADING.line2}</SplitWords>
+          </span>
+        </h1>
+        <p data-up className="mx-auto mt-4 max-w-xl text-[clamp(16px,1.25vw,18px)] text-white/80">
+          {SUB}
+        </p>
+      </div>
+
+      <div className="mt-2">
+        <CurvedRow />
+      </div>
+
+      <div data-up className="wrap mt-2 flex flex-wrap justify-center gap-3">
+        <Button href="/book#book" variant="mint" size="lg">
+          Book a time
+        </Button>
+        <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
+          Call {SITE.phone.display}
+        </Button>
       </div>
     </section>
   );
