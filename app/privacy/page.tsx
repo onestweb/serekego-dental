@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Privacy policy" };
 
 const POINTS = [
   ["What we collect", "Only what you type into the appointment form or the booking card in the chat: your name, number, optional email, preferred day and reason for your visit."],
-  ["How it reaches us", "Nothing is stored or sent by this website. When you press send, WhatsApp opens on your phone with your message written out, and you choose whether to send it."],
+  ["How it reaches us", "The appointment form and the booking card don't store or send anything themselves. When you press send, WhatsApp opens on your phone with your message written out, and you choose whether to send it."],
   ["What we use it for", "Only to reply to you and arrange your appointment. We never sell or share your details for marketing."],
-  ["The chat assistant", "Instant answers are matched in your browser from this website's own text. Your questions are not saved by the site."],
+  ["The chat assistant", "Questions you type may be answered by an AI service run by our website provider on Cloudflare. It receives only what you type in the chat, and does not save it. Questions about pain, medicine, prices and bookings are answered in your browser instead. Please don't type health details."],
   ["Your rights", `Under POPIA you may ask us what we hold about you, ask us to correct it or delete it. Contact ${SITE.email} or call ${SITE.phone.display}.`],
 ];
 

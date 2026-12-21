@@ -7,16 +7,23 @@
    Only the words and the launcher (AskSite.tsx) and the look (the
    THEME part of ask.css) change per site. This file never does.
 
-   Everything happens in the browser. There is no AI service, no server
-   and no CRM: answers come from answers.ts, and every question or
-   booking request leaves through WhatsApp, sent by the visitor.
+   Typed questions are answered by the AI in the shared chat Worker
+   (repo onestweb/chat-worker), which holds this practice's knowledge
+   file and picks it by this website's address. Safety, booking, price
+   and medical aid questions are answered by answers.ts and never leave
+   the browser, and answers.ts takes over when the AI can't answer.
+   There is no CRM: bookings and unanswered questions leave through
+   WhatsApp, sent by the visitor.
+
+   NEXT_PUBLIC_CHAT_URL   another chat Worker, for testing; "off" turns
+                          the AI off and leaves the built-in answers
 
    - One floating button keeps switching between an "Ask" face (3.6 s)
      and a "WhatsApp" face (2.6 s). It waits until the hero has scrolled
      off and, on phones, steps aside over the booking section.
    - Tapping it opens a small menu: Instant answers or WhatsApp.
-   - The chat greets, offers three quick buttons (the last one opens the
-     request card) and answers typed questions in English or Afrikaans.
+   - The chat greets, offers three quick buttons (built-in answers, and
+     the last one opens the request card) and answers typed questions in English or Afrikaans.
    - The request card asks for a name and a preferred time, then opens
      WhatsApp with the message written out.
    - The chat is kept for this browser tab only (sessionStorage).
@@ -60,15 +67,17 @@ type Msg = { id: string; role: "user" | "assistant"; text: string; actions?: Ask
 type View = null | "menu" | "chat";
 type Saved = { msgs: Msg[]; card: boolean };
 
+const CHAT_URL = (process.env.NEXT_PUBLIC_CHAT_URL ?? "https://chat.onestbuild.workers.dev").trim().replace(/\/$/, "");
+
 /* ==================================================================
    2. WORDS
    ================================================================== */
 
 const T = {
   en: {
-    menu: "How would you like to chat?", aiTitle: "Instant answers", aiSub: "Hours, directions, treatments and visits", waSub: "Send a message to the practice",
-    sub: "Instant answers", strip: "Rather talk to a person? WhatsApp us", placeholder: "Type your question…",
-    note: "Automatic answers from our website, not medical advice. Reception confirms times and costs.",
+    menu: "How would you like to chat?", aiTitle: "Instant answers", aiSub: "Ask our AI assistant, any time", waSub: "Send a message to the practice",
+    sub: "AI assistant", strip: "Rather talk to a person? WhatsApp us", placeholder: "Type your question…",
+    note: "AI answers can be wrong and aren't medical advice. Please don't share health details here.",
     book: "Request an appointment", bookAsk: "Fill this in and WhatsApp opens with your request written out.",
     name: "Your name", when: "Preferred day or time (optional)", whenPh: "e.g. Tuesday morning", errName: "Please enter your name.",
     send: "Open WhatsApp", later: "Not now", privacy: "Nothing is stored by this website. You press send in WhatsApp.", privacyLink: "Privacy",
@@ -78,9 +87,9 @@ const T = {
     hi: `Hi ${SITE.name}`, iAsk: "I have a question", iWant: "I'd like to request an appointment.", nameIs: "Name", whenIs: "Preferred time", asked: "I also asked",
   },
   af: {
-    menu: "Hoe wil jy gesels?", aiTitle: "Kitsantwoorde", aiSub: "Ure, aanwysings, behandelings en besoeke", waSub: "Stuur 'n boodskap aan die praktyk",
-    sub: "Kitsantwoorde", strip: "Eerder met iemand praat? WhatsApp ons", placeholder: "Tik jou vraag…",
-    note: "Outomatiese antwoorde uit ons webwerf, nie mediese raad nie. Ontvangs bevestig tye en koste.",
+    menu: "Hoe wil jy gesels?", aiTitle: "Kitsantwoorde", aiSub: "Vra ons AI-assistent, enige tyd", waSub: "Stuur 'n boodskap aan die praktyk",
+    sub: "AI-assistent", strip: "Eerder met iemand praat? WhatsApp ons", placeholder: "Tik jou vraag…",
+    note: "AI-antwoorde kan verkeerd wees en is nie mediese raad nie. Moenie gesondheidsinligting hier deel nie.",
     book: "Vra 'n afspraak", bookAsk: "Vul dit in en WhatsApp maak oop met jou versoek klaar geskryf.",
     name: "Jou naam", when: "Watter dag of tyd pas jou? (opsioneel)", whenPh: "bv. Dinsdagoggend", errName: "Tik asseblief jou naam.",
     send: "Maak WhatsApp oop", later: "Nie nou nie", privacy: "Hierdie webwerf stoor niks nie. Jy druk self stuur in WhatsApp.", privacyLink: "Privaatheid",
@@ -97,11 +106,44 @@ const T = {
 
 /** The practice's WhatsApp. Until its number is known, WhatsApp opens with the message and lets you pick the chat. */
 const wa = (text = SITE.whatsapp.message) => (WHATSAPP_READY ? whatsappHref(text) : `https://wa.me/?text=${encodeURIComponent(text)}`);
+
+/** The AI's answer, or null when it can't give one within 12 seconds. */
+async function askAi(history: Pick<Msg, "role" | "text">[], lang: AskLang): Promise<{ text: string; lead: boolean } | null> {
+  if (!CHAT_URL || CHAT_URL === "off") return null;
+  const ctl = new AbortController();
+  const timer = window.setTimeout(() => ctl.abort(), 12000);
+  try {
+    const res = await fetch(`${CHAT_URL}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-8).map((m) => ({ role: m.role, content: m.text })), lang }),
+      signal: ctl.signal,
+      credentials: "omit",
+    });
+    const j = (await res.json()) as { ok?: boolean; reply?: string; lead?: boolean };
+    return j.ok && j.reply ? { text: j.reply, lead: !!j.lead } : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 export const WaGlyph = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className="ask-ic"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41" /></svg>
 );
+const wait = (ms: number) => new Promise<null>((done) => window.setTimeout(() => done(null), ms));
+
+/** The chat so far, without the questions that were answered in the browser (pain, medicine, booking) or their answers. */
+const sendable = (msgs: Msg[], team?: string[]) => {
+  let skip = true; // the greeting
+  return msgs.filter((m) => {
+    if (m.role === "user") skip = !!answer(m.text, "en", team).fixed || m.text === T.en.book || m.text === T.af.book;
+    return !skip;
+  });
+};
 const line = (d: string, extra = "") => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={`ask-ic ${extra}`}><path fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" d={d} /></svg>
 );
@@ -246,7 +288,7 @@ export default function AskWidget({ config: c }: { config: AskConfig }) {
     launcherRef.current?.focus({ preventScroll: true });
   };
 
-  const ask = (text: string, typed: boolean) => {
+  const ask = async (text: string, typed: boolean) => {
     const q = text.trim().slice(0, 300);
     if (!q || typing) return;
     const l = typed ? guessLang(q, lang) : lang;
@@ -255,12 +297,12 @@ export default function AskWidget({ config: c }: { config: AskConfig }) {
     setCard(false);
     setMsgs((m) => [...m, { id: uid(), role: "user", text: q, typed }]);
     setTyping(true);
-    window.setTimeout(() => {
-      const r = answer(q, l, c.team);
-      setMsgs((m) => [...m, { id: uid(), role: "assistant", text: r.text, actions: r.actions, q }]);
-      setTyping(false);
-      if (r.lead) setCard(true);
-    }, 520);
+    const r = answer(q, l, c.team);
+    // Quick buttons and fixed answers stay in the browser; so do earlier health questions.
+    const ai = typed && !r.fixed ? await askAi([...sendable(msgs, c.team), { role: "user", text: q }], l) : await wait(520);
+    setMsgs((m) => [...m, { id: uid(), role: "assistant", text: ai?.text ?? r.text, actions: r.actions, q }]);
+    setTyping(false);
+    if (r.lead || ai?.lead) setCard(true);
   };
 
   const startBooking = () => {
