@@ -59,7 +59,9 @@ export function useNavbar({ transparentOverHero = true, compactAt = 24, hideOnSc
 
   // Transparent only while the hero is under the bar. Runs again on every page change.
   useEffect(() => {
-    const hero = transparentOverHero ? document.getElementById(HERO_ID) : null;
+    const found = transparentOverHero ? document.getElementById(HERO_ID) : null;
+    // A light hero (data-tone="light") keeps the solid bar, so the dark logo reads on it.
+    const hero = found && found.dataset.tone !== "light" ? found : null;
     if (!hero) {
       const frame = requestAnimationFrame(() => setOverHero(false));
       return () => cancelAnimationFrame(frame);

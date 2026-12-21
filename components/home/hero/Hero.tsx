@@ -7,108 +7,172 @@
      import Hero from "@/components/home/hero/Hero";
      <Hero />   first on the home page
 
-   Calm on purpose. A deep navy stage: the promise on the left ("Book
-   your time. Skip the queue."), the address and two buttons under
-   it. On the right one practice photo sits in a round clock face,
-   with quiet minute ticks and a mint arc that draws in to show how
-   much of today's working day has gone. One small card says "Your
-   time, kept". Scrolling turns the ticks and lifts the photo away,
-   the same on every screen size; on phones the clock sits under the
-   words. Reduced motion: everything is shown in place.
+   Laid out like the Ngwasheng hero (light ground, solid white navbar,
+   a centred promise with the buttons under it), with the client's
+   Framer reference "Arc Flow Gallery" around it: a ring of square
+   practice photos, overlapping like the hours on a clock face, with
+   the promise in the middle.
+   - On load the photos fly out from the centre to their place.
+   - The ring turns slowly by itself, like a second hand.
+   - Scrolling turns it faster; the quicker the scroll, the more each
+     photo leans into the turn, then it settles again.
+   - On phones the ring is a tall oval, so the photos pass above and
+     below the words; the same motion runs on every screen size.
+   One loop on GSAP's ticker places every photo (transform only).
+   Reduced motion: the ring stands still, already in place.
 
    Sections in this file:
      1. CONTENT
-     2. SECTION
+     2. RING
+     3. SECTION
    ================================================================== */
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Button from "@/components/buttons/Button";
-import { gsap, revealUp, revealWords, SplitWords, useGsap } from "@/components/ui/motion/motion";
+import { gsap, revealUp, revealWords, ScrollTrigger, SplitWords, useGsap } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
+const KICKER = "Dentist in Welkom · Room 204, Medicyn Forum";
 const HEADING = { line1: "Book your time.", line2: "Skip the queue." };
-const SUB = "A set time for every patient at Serekego Dental, so you spend it in the chair, not in the waiting room.";
-const WHERE = `${SITE.street}, ${SITE.streetLine2}, ${SITE.town}`;
-const PHOTO = { src: "/photos/family-xray.jpg", alt: "A dentist showing a father and daughter an X-ray", pos: "35% 40%" };
-const DAY = { open: 8 * 60, close: 17 * 60 }; // for the mint arc; CONFIRM with the hours in site.ts
+const SUB = "A set time for every patient, so you spend it in the chair, not in the waiting room.";
+const PHOTOS = [
+  { src: "family-xray", pos: "35% 40%" },
+  { src: "xray-held", pos: "45% 40%" },
+  { src: "room-smile", pos: "50% 35%" },
+  { src: "xray-desk", pos: "40% 40%" },
+  { src: "chair-check", pos: "50% 50%" },
+  { src: "model-tall", pos: "50% 30%" },
+  { src: "xray-screen", pos: "50% 40%" },
+  { src: "room-wide", pos: "50% 35%" },
+  { src: "xray-tall", pos: "50% 40%" },
+  { src: "xray-tall-2", pos: "50% 50%" },
+];
+const COUNT = 16; // photos on the ring (the ten above, repeated)
+const IDLE = 0.035; // turns per second on its own
 
-/** How much of today's working day has gone, 0 to 1, in South African time. */
-function dayGone() {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
-  const m = Number(parts.find((p) => p.type === "hour")?.value) * 60 + Number(parts.find((p) => p.type === "minute")?.value);
-  return Math.max(0.04, Math.min(1, (m - DAY.open) / (DAY.close - DAY.open)));
+/* ==================================================================
+   2. RING
+   ================================================================== */
+function Ring() {
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const host = ref.current;
+    if (!host) return;
+    const cards = Array.from(host.querySelectorAll<HTMLElement>("[data-card]"));
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tilts = cards.map((_, i) => ((i * 37) % 11) - 5); // a fixed, uneven lean per photo
+    let angle = -Math.PI / 2, spread = still ? 1 : 0, lean = 0, lastScroll = 0;
+
+    const size = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      const phone = w < 640;
+      return { rx: phone ? w * 0.6 : Math.min(w * 0.4, 640), ry: phone ? h * 0.42 : Math.min(h * 0.38, 360) };
+    };
+    let dims = size();
+    const ro = new ResizeObserver(() => (dims = size()));
+    ro.observe(host);
+
+    const place = () => {
+      cards.forEach((c, i) => {
+        const a = angle + (i / cards.length) * Math.PI * 2;
+        const x = Math.cos(a) * dims.rx * spread;
+        const y = Math.sin(a) * dims.ry * spread;
+        const r = tilts[i] + lean * (i % 2 ? 1 : 0.7);
+        c.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${(0.4 + spread * 0.6).toFixed(3)})`;
+        // photos lower down sit in front, like a ring seen from slightly above
+        c.style.zIndex = String(Math.round(Math.sin(a) * 50 + 50));
+      });
+    };
+    place();
+    if (still) return () => ro.disconnect();
+
+    // fly out from the centre
+    const state = { v: 0 };
+    const intro = gsap.to(state, { v: 1, duration: 1.8, delay: 0.2, ease: "expo.out", onUpdate: () => { spread = state.v; } });
+
+    // scroll: turns the ring, and the speed of the scroll leans the photos
+    const st = ScrollTrigger.create({
+      trigger: host,
+      start: "top top",
+      end: "bottom top",
+      onUpdate: (self) => {
+        angle += (self.progress - lastScroll) * Math.PI * 1.2;
+        lastScroll = self.progress;
+        lean = gsap.utils.clamp(-14, 14, self.getVelocity() / 140);
+      },
+    });
+
+    const tick = (_t: number, dt: number) => {
+      angle += (Math.min(dt, 50) / 1000) * IDLE * Math.PI * 2;
+      lean *= 0.9;
+      place();
+    };
+    gsap.ticker.add(tick);
+    return () => {
+      gsap.ticker.remove(tick);
+      intro.kill();
+      st.kill();
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {Array.from({ length: COUNT }, (_, i) => {
+        const p = PHOTOS[i % PHOTOS.length];
+        return (
+          <div key={i} data-card className="absolute left-1/2 top-1/2 aspect-square w-[clamp(78px,10.5vw,170px)] overflow-hidden rounded-[10px] will-change-transform">
+            <Image src={`/photos/${p.src}-sm.jpg`} alt="" fill sizes="170px" className="object-cover" style={{ objectPosition: p.pos }} priority={i < 6} />
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 /* ==================================================================
-   2. SECTION
+   3. SECTION
    ================================================================== */
 export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
-    const q = (s: string) => root.querySelector(s);
-    const tl = gsap.timeline({ delay: 0.15 });
-    tl.add(revealWords(root.querySelectorAll("[data-word]")), 0)
-      .add(revealUp(root.querySelectorAll("[data-up]")), 0.45)
-      .fromTo(q("[data-face]"), { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(50% at 50% 50%)", duration: 1.4, ease: "expo.out" }, 0.2)
-      .fromTo(q("[data-face] img"), { scale: 1.3 }, { scale: 1.05, duration: 1.8, ease: "expo.out" }, 0.2)
-      .fromTo(q("[data-arc]"), { strokeDashoffset: 100 }, { strokeDashoffset: 100 - dayGone() * 100, duration: 1.6, ease: "power3.inOut" }, 0.6)
-      .from(q("[data-chip]"), { autoAlpha: 0, y: 20, duration: 0.9, ease: "back.out(1.8)" }, 1.1);
-    // scroll: the ticks turn and the clock lifts away
-    const away = { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 };
-    gsap.to(q("[data-ticks]"), { rotate: 90, ease: "none", scrollTrigger: away });
-    gsap.to(q("[data-clock]"), { yPercent: -18, scale: 0.92, ease: "none", scrollTrigger: away });
-    gsap.to(q("[data-words]"), { yPercent: -10, autoAlpha: 0.3, ease: "none", scrollTrigger: away });
+    const tl = gsap.timeline({ delay: 0.35 });
+    tl.add(revealWords(root.querySelectorAll("[data-word]")), 0).add(revealUp(root.querySelectorAll("[data-up]")), 0.4);
+    gsap.to(root.querySelector("[data-words]"), { yPercent: 14, autoAlpha: 0.2, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 } });
   });
 
   return (
-    <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-header-background text-white">
-      <div className="wrap grid min-h-[100svh] items-center gap-12 pb-16 pt-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <div data-words className="text-center lg:text-left">
-          <h1 id="hero-heading" className="text-[clamp(2.5rem,5.2vw,5.4rem)] leading-[0.98] lg:whitespace-nowrap">
+    <section ref={ref} id="hero" data-tone="light" aria-labelledby="hero-heading" className="relative isolate h-[100svh] min-h-[40rem] overflow-hidden bg-surface">
+      <Ring />
+      <div className="wrap relative z-[200] flex h-full flex-col items-center justify-center pt-16 text-center">
+        <div data-words className="max-w-[74vw] sm:max-w-[40rem]">
+          <p data-up className="text-[clamp(13px,1.2vw,15px)] font-semibold text-brand">
+            {KICKER}
+          </p>
+          <h1 id="hero-heading" className="mt-4 text-[clamp(2.3rem,5vw,5rem)] leading-[0.98] tracking-[-0.04em]">
             <SplitWords>{HEADING.line1}</SplitWords>
             <br />
-            <span className="text-accent">
+            <span className="text-brand">
               <SplitWords>{HEADING.line2}</SplitWords>
             </span>
           </h1>
-          <p data-up className="mx-auto mt-6 max-w-xl text-[clamp(17px,1.5vw,20px)] text-white/85 lg:mx-0">
+          <p data-up className="mx-auto mt-5 max-w-md text-[clamp(15px,1.4vw,18px)] text-muted">
             {SUB}
           </p>
-          <p data-up className="mt-3 text-[15px] text-white/65">
-            {WHERE}
-          </p>
-          <div data-up className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Button href="/book#book" variant="mint" size="lg">
+          <div data-up className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button href="/book#book" size="lg">
               Book a time
             </Button>
-            <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
+            <Button href={`tel:${SITE.phone.tel}`} variant="ghost" size="lg">
               Call {SITE.phone.display}
             </Button>
           </div>
-        </div>
-
-        {/* The clock face */}
-        <div data-clock className="relative mx-auto aspect-square w-full max-w-[min(22rem,80vw)] lg:max-w-[32rem]">
-          <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-            <g data-ticks style={{ transformOrigin: "100px 100px" }}>
-              {Array.from({ length: 60 }, (_, i) => (
-                <line key={i} x1="100" y1={i % 5 ? 2 : 0} x2="100" y2={i % 5 ? 5 : 7} stroke="#ffffff" strokeOpacity={i % 5 ? 0.25 : 0.6} strokeWidth={i % 5 ? 0.6 : 1.4} strokeLinecap="round" transform={`rotate(${i * 6} 100 100)`} />
-              ))}
-            </g>
-            <circle data-arc cx="100" cy="100" r="92" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" pathLength={100} strokeDasharray="100" strokeDashoffset="70" transform="rotate(-90 100 100)" />
-          </svg>
-          <div data-face className="absolute inset-[11%] overflow-hidden rounded-full">
-            <Image src={PHOTO.src} alt={PHOTO.alt} fill priority sizes="(min-width:1024px) 28rem, 80vw" className="object-cover" style={{ objectPosition: PHOTO.pos }} />
-          </div>
-          <p data-chip className="absolute bottom-[6%] left-0 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-[15px] font-semibold text-foreground lg:-left-6">
-            <span aria-hidden="true" className="size-2.5 rounded-full bg-accent" />
-            Your time, kept
-          </p>
         </div>
       </div>
     </section>
