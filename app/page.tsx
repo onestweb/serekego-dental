@@ -14,6 +14,8 @@ import Why from "@/components/home/why/Why";
 import Building from "@/components/room/Building";
 import Visit from "@/components/room/Visit";
 import { HOME_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
+import Reviews from "@/components/samples/Reviews";
 
 export default function Home() {
   return (
@@ -22,7 +24,9 @@ export default function Home() {
       <Practice />
       <Why />
       <Services />
+      <BeforeAfter />
       <FirstVisit />
+      <Reviews />
       <WeekGrid />
       <Building />
       <Visit id="find-us" full />

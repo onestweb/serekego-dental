@@ -5,8 +5,8 @@
    treatment or an answer only changes here.
 
    TO CONFIRM: the practice has not given its treatment list yet, so
-   these are sample entries (the demo bar at the top of the site says
-   so). Before launch, keep only the treatments the practice offers.
+   these are sample entries.
+   Before launch, keep only the treatments the practice offers.
 
    House rules for this text: no prices, no treatment times, no
    promises about results or pain, and no diagnosis. Every entry says
