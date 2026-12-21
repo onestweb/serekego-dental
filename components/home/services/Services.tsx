@@ -13,7 +13,7 @@
    last one is at the top; then the page carries on. The arrows,
    arrow keys, a drag or a tap on a side card scroll the page to that
    treatment, so the dial and the scroll always agree. The card at
-   the top is named below with its time in the chair and a link.
+   the top is named below with the kind of care it is and a link.
    Reduced motion: no pin; the dial turns by the arrows, drag or tap.
 
    Sections in this file:
@@ -26,13 +26,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, getLenis, ScrollTrigger, SplitWords, useGsap, watchVisible } from "@/components/ui/motion/motion";
-import { TREATMENTS } from "@/lib/content";
+import { GROUPS, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "The care we offer";
-const TEXT = "General dentistry for the whole family, from the first check-up to a full set of dentures.";
+const TITLE = "Treatments, one turn at a time";
+const TEXT = "General dentistry, starting with an examination. Turn the dial to see what each treatment is for.";
 const SHOW: { id: string; src: string; pos?: string }[] = [
   { id: "check-up", src: "/photos/room-wide.webp", pos: "50% 35%" },
   { id: "cleaning", src: "/photos/xray-desk.webp" },
@@ -171,12 +171,12 @@ export default function Services() {
         </div>
 
         <div className="wrap w-full text-center" aria-live="polite">
-          <p className="f-head text-[clamp(1.4rem,min(4vw,4svh),3.4rem)] font-semibold leading-none tracking-[-0.04em] text-brand tnum">{t.time.replace(" minutes", " min")}</p>
+          <p className="f-head text-[clamp(1.05rem,min(2vw,2.4svh),1.4rem)] font-semibold leading-none tracking-[-0.04em] text-brand ">{GROUPS.find((g) => g.id === t.group)?.name}</p>
           <h3 className="mt-2 text-[clamp(1.5rem,min(3.4vw,4svh),2.8rem)] leading-[1.02] tracking-[-0.03em]">{t.name}</h3>
           <p className="mx-auto mt-2 max-w-md text-[clamp(15px,2svh,17px)] text-muted">{t.short}</p>
           <div className="mt-[clamp(1rem,3svh,2rem)] flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={() => goTo(on - 1)} aria-label="Previous treatment" className="grid size-12 place-items-center rounded-full bg-surface text-[20px]">←</button>
-            <Link href={`/clock#${t.id}`} className="px-3 text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">How long, and why</Link>
+            <Link href={`/treatments#${t.id}`} className="px-3 text-[17px] font-semibold underline decoration-accent decoration-2 underline-offset-[6px]">What it involves</Link>
             <button type="button" onClick={() => goTo(on + 1)} aria-label="Next treatment" className="grid size-12 place-items-center rounded-full bg-foreground text-[20px] text-white">→</button>
           </div>
           {/* Where the scroll is: one tick per treatment */}
@@ -189,7 +189,7 @@ export default function Services() {
       </div>
 
       <div className="wrap pb-section text-center">
-        <Button href="/clock" variant="ghost">All treatments</Button>
+        <Button href="/treatments" variant="ghost">All treatments</Button>
       </div>
     </section>
   );

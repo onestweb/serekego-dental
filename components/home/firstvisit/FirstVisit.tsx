@@ -29,12 +29,12 @@ import { VISIT_STEPS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Your first visit";
-const TEXT = "What happens from the moment you book to the moment you leave.";
+const TEXT = "From your request to the end of the visit.";
 const PHOTOS = [
   { src: "/photos/room-smile.webp", alt: "A dentist taking a photo of a smiling patient's teeth", pos: "50% 35%" },
   { src: "/photos/chair-check.webp", alt: "A patient settled in the chair before treatment", pos: "50% 50%" },
   { src: "/photos/room-wide.webp", alt: "A dentist examining a patient's teeth", pos: "50% 30%" },
-  { src: "/photos/xray-desk.webp", alt: "A patient listening as her treatment is explained", pos: "40% 40%" },
+  { src: "/photos/xray-desk.webp", alt: "A patient listening as a treatment is explained", pos: "40% 40%" },
 ];
 const TURNS = [-2, 3, -4, 2];
 
@@ -119,7 +119,7 @@ export default function FirstVisit() {
           <button type="button" onClick={() => go(-1)} aria-label="Previous step" className="grid size-12 place-items-center rounded-full bg-white text-[20px]">←</button>
           <button type="button" onClick={() => go(1)} aria-label="Next step" className="grid size-12 place-items-center rounded-full bg-foreground text-[20px] text-white">→</button>
           <span className="w-4" />
-          <Button href="/book">Contact the practice</Button>
+          <Button href="/#book">Book Appointment</Button>
         </div>
       </div>
     </section>

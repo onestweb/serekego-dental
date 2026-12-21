@@ -2,7 +2,7 @@
    OPENING HOURS (read from SITE.hours, in the salon's own time zone)
    ------------------------------------------------------------------
    The posters print "Mon-Fri 9am-7pm, Sat 8am-4pm". These helpers
-   turn that into one row per weekday and a live "open now" line,
+   turn that into one row per weekday and a line with today's hours,
    always worked out in South African time, whatever the visitor's
    clock says.
    ================================================================== */
@@ -43,18 +43,9 @@ export type OpenState = { open: boolean; line: string; today: number };
 export function openState(date = new Date()): OpenState {
   const { day, minutes } = salonNow(date);
   const today = WEEK[day];
-  if (!today.closed && minutes >= toMin(today.open) && minutes < toMin(today.close))
-    return { open: true, line: `Open now, until ${ampm(today.close)}`, today: day };
-  // Next opening
-  for (let i = 0; i < 7; i++) {
-    const d = (day + i) % 7;
-    const w = WEEK[d];
-    if (w.closed) continue;
-    if (i === 0 && minutes >= toMin(w.open)) continue;
-    const when = i === 0 ? "today" : i === 1 ? "tomorrow" : w.day;
-    return { open: false, line: `Closed now, opens ${when} at ${ampm(w.open)}`, today: day };
-  }
-  return { open: false, line: "Closed now", today: day };
+  // The hours are samples until the practice confirms them, so this states today's hours and never claims "open now".
+  if (today.closed) return { open: false, line: "Closed today", today: day };
+  return { open: minutes >= toMin(today.open) && minutes < toMin(today.close), line: `Hours today: ${today.open} to ${today.close}`, today: day };
 }
 
 /** The next n days the salon is open, from today, for the booking day picker. */

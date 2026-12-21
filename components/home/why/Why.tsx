@@ -28,12 +28,12 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why patients choose Serekego";
+const TITLE = "What to expect here";
 const REASONS = [
-  { short: "Your time", title: "Your own time", text: "You book a half-hour slot and keep it. No queue, no walking in and out.", src: "/photos/family-xray.webp", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
-  { short: "One dentist", title: "One dentist, your whole visit", text: "The same dentist from the first question to the last check.", src: "/photos/xray-held.webp", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
-  { short: "Plain words", title: "A plan in plain words", text: "We explain what we found and what it costs before anything is done.", src: "/photos/xray-desk.webp", alt: "A dental assistant talking an older patient through her treatment", pos: "40% 40%" },
-  { short: "Lasting care", title: "Care that lasts", text: "Regular check-ups booked ahead, so small problems stay small.", src: "/photos/xray-tall-2.webp", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
+  { short: "Your day", title: "Start with your day", text: "Tell us which day and part of the day suit you, and reception works from there.", src: "/photos/family-xray.webp", alt: "A dentist treating a calm patient in a bright room", pos: "60% 40%" },
+  { short: "Your concerns", title: "Say what brings you in", text: "Not sure what to book? Ask for an assessment, and the dentist examines you first.", src: "/photos/xray-held.webp", alt: "A dentist wearing magnifying loupes while working", pos: "45% 40%" },
+  { short: "Plain words", title: "Findings in plain words", text: "Hear what was found, what the options are and what each one costs, before you decide.", src: "/photos/xray-desk.webp", alt: "A dental assistant talking an older patient through a treatment", pos: "40% 40%" },
+  { short: "Next step", title: "Know the next step", text: "Before you leave, ask what comes next and when to come back.", src: "/photos/xray-tall-2.webp", alt: "Two dental staff caring for a patient in a modern surgery", pos: "50% 50%" },
 ];
 const ALL = "(min-width: 1px)"; // every size; reduced motion never reaches here (useGsap)
 
@@ -70,7 +70,7 @@ export default function Why() {
               start: "top top",
               end: () => `+=${innerHeight * (n - 0.5)}`,
               pin: true,
-              refreshPriority: 3, // measured first: the pins below sit after its spacer
+              refreshPriority: 2, // after the clocks above, before the dial below
               scrub: 0.5,
               onUpdate: (s) => {
                 setActive(Math.min(n - 1, Math.round(s.progress * (n - 1))));

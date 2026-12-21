@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   useOpenState: "Open now, until 7pm" from SITE.hours
+   useOpenState: today's hours as a line, from SITE.hours
    ------------------------------------------------------------------
    Worked out in the browser only (the static page can't know the
    time), refreshed every minute. null until then, so nothing flashes

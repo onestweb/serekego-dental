@@ -26,26 +26,25 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SITE, whatsappHref } from "@/components/ui/site";
-import { TREATMENTS } from "@/lib/content";
-import { WEEK } from "@/lib/hours";
+import { EXAM_NOTE, HOURS_LINE, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. ANSWERS
    ================================================================== */
-const sat = WEEK[5];
 const ANSWERS: Record<string, string> = {
-  hours: `We're open Monday to Friday from ${WEEK[0].open} to ${WEEK[0].close}${sat.closed ? "" : `, and Saturday from ${sat.open} to ${sat.close}`}. We're closed on Sundays and public holidays.`,
+  hours: `Our hours are: ${HOURS_LINE} Please call to check public holidays. Appointment times are confirmed by reception.`,
   where: `We're at ${SITE.addressLine}. ${SITE.landmark}. Call us on ${SITE.phone.display}.`,
-  pain: `I'm sorry you're sore. I can't give medical advice here, so please call the practice now on ${SITE.phone.display} and we'll find the earliest time. In a life-threatening emergency, call 10177 or 112 from a mobile.`,
-  price: "Costs depend on what you need, so the dentist gives you the exact cost at your check-up, before any treatment. We take cash, card and most medical aids.",
-  aid: "We accept most medical aids. Ask reception to check yours when you book, so you know what's covered before you come in.",
-  treat: `We offer ${TREATMENTS.map((t) => t.name.toLowerCase()).slice(0, -1).join(", ")} and ${TREATMENTS[TREATMENTS.length - 1].name.toLowerCase()}.`,
-  kids: "Yes, we see children. Short, friendly first visits get them used to the chair. Bring them by their first birthday or soon after the first tooth.",
-  first: "At your first visit we ask about your health, check your teeth and gums, take X-rays only if we need a closer look, then explain what we found and what it costs.",
-  queue: "Every patient gets a set time, so there's no queue. Choose a day and a time of day on the Book a time page, or let me help you book now.",
-  advice: "I can't give medical advice in this chat. The best next step is a check-up, so the dentist can look properly. Want me to help you book?",
+  pain: `I'm sorry you're sore. I can't give medical advice here, so please call the practice on ${SITE.phone.display} and describe the problem. For serious swelling, trouble breathing, heavy bleeding or an injury, go to the nearest emergency unit or call 112.`,
+  price: "Costs depend on what you need, so the best time to ask is after the dentist has examined you. Reception can tell you about consultation fees and ways to pay.",
+  aid: "Please ask reception, with the name of your scheme and plan. They can tell you what applies before you come in.",
+  treat: `This site covers ${TREATMENTS.map((t) => t.name.toLowerCase()).slice(0, -1).join(", ")} and ${TREATMENTS[TREATMENTS.length - 1].name.toLowerCase()}. ${EXAM_NOTE}`,
+  kids: "Please ask reception about appointments for children, and mention your child's age when you do.",
+  first: "At a first visit you talk about your health and concerns, the dentist examines your teeth and gums, and you go through what was found and your options.",
+  queue: "Send a request with the day and time you'd prefer. Your appointment is set once reception confirms it.",
+  phone: `Our number is ${SITE.phone.display}. You can also WhatsApp us, or use the appointment form on the Home page.`,
+  advice: "I can't give medical advice in this chat. Only a dental examination can answer that. Would you like to request an appointment?",
   unknown: "That isn't on our website, so I'd rather not guess. The team will answer you properly on WhatsApp.",
-  hi: "Hello! Ask me about our hours, where we are, treatments or your first visit, or I can help you book a time.",
+  hi: "Hello! Ask me about our hours, where we are, treatments or a first visit, or I can help you request an appointment.",
   thanks: "It's a pleasure. Anything else I can help with?",
 };
 const RULES: [string, RegExp][] = [
@@ -56,7 +55,8 @@ const RULES: [string, RegExp][] = [
   ["aid", /(medical aid|medaid|discovery|bonitas|gems|polmed|momentum|covered)/],
   ["price", /(price|cost|how much|fee|pay|cash|card|afford)/],
   ["hours", /(hour|open|close|saturday|sunday|weekend|holiday|today|tomorrow)/],
-  ["where", /(where|address|locat|direction|near|phone|number|call|bok street|medicyn)/],
+  ["phone", /(phone|number|call|contact)/],
+  ["where", /(where|address|locat|direction|near|bok street|medicyn)/],
   ["kids", /(child|kid|baby|son|daughter|toddler|first tooth|teen)/],
   ["first", /(first visit|first time|what happens|new patient|bring)/],
   ["treat", /(treat|filling|crown|bridge|root canal|clean|whiten|implant|extract|denture|service|do you do|offer)/],
@@ -67,7 +67,7 @@ const pick = (q: string) => RULES.find(([, r]) => r.test(q.toLowerCase()))?.[0] 
 const QUICK: [string, string][] = [
   ["When are you open?", "hours"],
   ["Where are you?", "where"],
-  ["Do you take medical aid?", "aid"],
+  ["Ask about medical aid", "aid"],
 ];
 
 type Msg = { who: "u" | "b"; text: string; wa?: string; lead?: boolean };
@@ -121,7 +121,7 @@ export default function Assistant() {
     setTimeout(() => {
       setTyping(false);
       if (key === "book") {
-        setLog((l) => [...l, { who: "b", text: "Happy to help you book. Leave your name and number and we'll carry on in WhatsApp with reception." }, { who: "b", text: "", lead: true }]);
+        setLog((l) => [...l, { who: "b", text: "Happy to help. Leave your name and number and we'll carry on in WhatsApp with reception." }, { who: "b", text: "", lead: true }]);
         return;
       }
       const a = ANSWERS[key] ?? ANSWERS.unknown;
@@ -193,8 +193,8 @@ export default function Assistant() {
                 {t}
               </button>
             ))}
-            <button type="button" onClick={() => reply("book", "I'd like to book a time")} className="shrink-0 rounded-control bg-brand px-3.5 py-2 text-[14px] font-semibold text-white">
-              Book a time
+            <button type="button" onClick={() => reply("book", "I'd like an appointment")} className="shrink-0 rounded-control bg-brand px-3.5 py-2 text-[14px] font-semibold text-white">
+              Book Appointment
             </button>
           </div>
           <form onSubmit={submit} className="flex gap-2 p-4 pt-2">

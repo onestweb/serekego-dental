@@ -8,10 +8,10 @@
    The dentist on the clock face. Behind everything the name runs as
    one huge pale word that slides sideways as you scroll. The portrait
    stands in an arch (a clock face cut in half) and opens from a
-   circle in its middle; a mint ring round it fills like the booked
-   half hour, and a round badge with the title spins as the page
+   circle in its middle; a mint ring round it fills as you
+   scroll, and a round badge with the title spins as the page
    moves. Beside it, "Dr" small over the name in two large lines, the
-   bio, the areas of practice as chips that drop in one by one, and a
+   bio, the practice facts as chips that drop in one by one, and a
    button to book. The same scroll motion runs on every screen size;
    on phones the portrait sits above the words.
    Reduced motion: everything is shown in place, nothing moves.
@@ -34,12 +34,12 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const PORTRAIT = { src: "/photos/dentist-standin.webp", alt: `${SITE.dentist.name}, smiling in a white coat`, pos: "50% 25%" }; // CONFIRM: stand-in photo
+const PORTRAIT = { src: "/photos/dentist-standin.webp", alt: "Sample portrait of a dentist in a white coat", pos: "50% 25%" }; // CONFIRM: stand-in photo
 const BIO = [
-  "Dr Serekego looks after patients of every age at the Medicyn Forum, from children's first check-ups to fillings, extractions and dentures.", // CONFIRM
-  "Patients are seen at their booked time, with room in every appointment to ask questions.",
+  "Dr Serekego sees patients in Room 204 at the Medicyn Forum. He starts with what brought you in, examines your teeth and gums, and talks you through the options.",
+  "The portrait is a sample. His own photo, qualifications and HPCSA registration will be added here from the practice's records.",
 ];
-const FOCUS = ["General dentistry", "Family and children's care", "Extractions", "Fillings"]; // CONFIRM
+const FOCUS = ["General dental practice", "Appointments by request", "Medicyn Forum, Room 204"];
 const BADGE = `${SITE.dentist.title} · ${SITE.name} · `;
 
 /* ==================================================================
@@ -57,7 +57,7 @@ export default function Dentist() {
     // the portrait opens from a circle, then drifts in its arch
     gsap.fromTo(q("[data-pic]"), { clipPath: "circle(12% at 50% 55%)" }, { clipPath: "circle(100% at 50% 55%)", ease: "power2.inOut", scrollTrigger: { trigger: q("[data-frame]"), start: "top 90%", end: "top 30%", scrub: 0.6 } });
     gsap.fromTo(q("[data-pic] img"), { scale: 1.3, yPercent: -6 }, { scale: 1.08, yPercent: 6, ease: "none", scrollTrigger: across });
-    // the mint ring fills like a booked half hour; the badge turns with the scroll
+    // the mint ring fills; the badge turns with the scroll
     gsap.fromTo(q("[data-ring]"), { strokeDashoffset: 100 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: q("[data-frame]"), start: "top 80%", end: "bottom 50%", scrub: 0.6 } });
     gsap.fromTo(q("[data-badge]"), { rotate: -90 }, { rotate: 270, ease: "none", scrollTrigger: across });
     // the words
@@ -124,7 +124,7 @@ export default function Dentist() {
               {b}
             </p>
           ))}
-          <p data-up className="mt-8 text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">Areas of practice</p>
+          <p data-up className="mt-8 text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">Good to know</p>
           <ul className="mt-3 flex flex-wrap gap-2.5">
             {FOCUS.map((f) => (
               <li key={f} data-chip className="rounded-full border-2 border-brand/15 bg-white px-4 py-2.5 text-[16px] font-semibold text-foreground">
@@ -133,7 +133,7 @@ export default function Dentist() {
             ))}
           </ul>
           <div data-up className="mt-10">
-            <Button href="/book">Book a time with {SITE.dentist.name}</Button>
+            <Button href="/#book">Request an appointment</Button>
           </div>
         </div>
       </div>

@@ -3,8 +3,8 @@
 /* ==================================================================
    LOCATION AND HOURS ("Find us" on /room-204)
    ------------------------------------------------------------------
-   <Visit />                 id="visit", home page preview
-   <Visit id="find-us" full />   contact page, adds the landmark line
+   <Visit />                 id="visit", short version
+   <Visit id="find-us" full />   home page, adds the landmark line
 
    The week as a timetable, no card. The address is set large at the
    top with the phone, email and buttons beside it. Under it each day

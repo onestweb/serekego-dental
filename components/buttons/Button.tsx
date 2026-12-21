@@ -1,7 +1,7 @@
 /* ==================================================================
    BUTTON (the one button for the whole site)
    ------------------------------------------------------------------
-   <Button href="/book">Book a time</Button>
+   <Button href="/#book">Book a time</Button>
    <Button variant="light" href={whatsappHref()} external>WhatsApp us</Button>
    <Button type="submit" variant="mint">Send</Button>
 
