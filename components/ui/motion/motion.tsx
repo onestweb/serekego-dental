@@ -234,3 +234,18 @@ export function useInView<T extends HTMLElement>(threshold = 0.2) {
   }, [threshold]);
   return [ref, shown] as const;
 }
+
+/* ==================================================================
+   5. watchVisible
+   ------------------------------------------------------------------
+   const seen = watchVisible(el);  ...  if (!seen.on) return;
+   For loops that run every frame: lets them skip work while their
+   element is off screen. seen.stop() disconnects.
+   ================================================================== */
+
+export function watchVisible(el: Element, margin = "150px") {
+  const state = { on: true, stop: () => io.disconnect() };
+  const io = new IntersectionObserver(([e]) => { state.on = e.isIntersecting; }, { rootMargin: margin });
+  io.observe(el);
+  return state;
+}

@@ -42,7 +42,7 @@ const ANSWERS: Record<string, string> = {
   treat: `We offer ${TREATMENTS.map((t) => t.name.toLowerCase()).slice(0, -1).join(", ")} and ${TREATMENTS[TREATMENTS.length - 1].name.toLowerCase()}.`,
   kids: "Yes, we see children. Short, friendly first visits get them used to the chair. Bring them by their first birthday or soon after the first tooth.",
   first: "At your first visit we ask about your health, check your teeth and gums, take X-rays only if we need a closer look, then explain what we found and what it costs.",
-  queue: "Every patient gets a set time, so there's no queue. Choose a day and a half-hour time at the top of the home page, or let me help you book now.",
+  queue: "Every patient gets a set time, so there's no queue. Choose a day and a time of day on the Book a time page, or let me help you book now.",
   advice: "I can't give medical advice in this chat. The best next step is a check-up, so the dentist can look properly. Want me to help you book?",
   unknown: "That isn't on our website, so I'd rather not guess. The team will answer you properly on WhatsApp.",
   hi: "Hello! Ask me about our hours, where we are, treatments or your first visit, or I can help you book a time.",

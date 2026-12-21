@@ -29,7 +29,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import Button from "@/components/buttons/Button";
-import { gsap, revealUp, revealWords, ScrollTrigger, SplitWords, useGsap } from "@/components/ui/motion/motion";
+import { gsap, revealUp, revealWords, ScrollTrigger, SplitWords, useGsap, watchVisible } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
 
 /* ==================================================================
@@ -112,7 +112,9 @@ function CurvedRow() {
       onUpdate: (self) => { boost = gsap.utils.clamp(-900, 900, self.getVelocity() * 0.5); },
     });
 
+    const seen = watchVisible(row);
     const tick = (_t: number, delta: number) => {
+      if (!seen.on) return; // off screen: no work
       const dt = Math.min(delta, 64) / 1000;
       spin += dt * 0.6 * (1 - s.open);
       offset += (SPEED + boost) * dt * s.open;
@@ -122,6 +124,7 @@ function CurvedRow() {
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
+      seen.stop();
       intro.kill();
       st.kill();
       removeEventListener("resize", place);
@@ -134,7 +137,7 @@ function CurvedRow() {
         const p = PHOTOS[i % PHOTOS.length];
         return (
           <div key={i} data-card className="absolute left-0 top-1/2 aspect-[4/5] overflow-hidden rounded-[6px] will-change-transform" style={{ width: W, marginTop: `calc(${W} * 1.25 / -2)` }}>
-            <Image src={`/photos/${p.src}-sm.jpg`} alt={i < PHOTOS.length ? p.alt : ""} fill priority={i < 6} sizes="250px" className="object-cover" style={{ objectPosition: p.pos }} />
+            <Image src={`/photos/${p.src}-sm.webp`} alt={i < PHOTOS.length ? p.alt : ""} fill priority={i < 6} sizes="250px" className="object-cover" style={{ objectPosition: p.pos }} />
           </div>
         );
       })}

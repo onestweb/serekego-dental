@@ -44,7 +44,7 @@ export const VISIT_STEPS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "How do I book an appointment?", a: "Choose a day and time at the top of the home page, or on the Book a time page, and send it to us on WhatsApp. You can also call reception on " + SITE.phone.display + "." },
+  { q: "How do I book an appointment?", a: "On the Book a time page, choose a day and a time of day and send it to us on WhatsApp. You can also call reception on " + SITE.phone.display + "." },
   { q: "Where is the practice?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
   { q: "What are your hours?", a: "Monday to Friday 08:00 to 17:00, and Saturday 08:00 to 12:00. Closed on Sundays and public holidays." },
   { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the Treatments on the clock page for each one." },
@@ -61,7 +61,7 @@ export const TREATMENT_FAQ = [
 ];
 
 export const CONTACT_FAQ = [
-  { q: "How can I request an appointment?", a: "Use the form on this page, choose a time at the top of the home page, or call reception." },
+  { q: "How can I request an appointment?", a: "Choose a day and a time of day on this page and send it on WhatsApp, or call reception." },
   { q: "Can I contact the practice on WhatsApp?", a: "Yes. WhatsApp is the quickest way to book, move or ask about an appointment." },
   { q: "Where is the practice?", a: `${SITE.addressLine}.` },
   { q: "What are the hours?", a: "Monday to Friday 08:00 to 17:00, and Saturday 08:00 to 12:00." },

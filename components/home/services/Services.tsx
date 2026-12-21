@@ -25,7 +25,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
-import { gsap, getLenis, ScrollTrigger, SplitWords, useGsap } from "@/components/ui/motion/motion";
+import { gsap, getLenis, ScrollTrigger, SplitWords, useGsap, watchVisible } from "@/components/ui/motion/motion";
 import { TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
@@ -34,14 +34,14 @@ import { TREATMENTS } from "@/lib/content";
 const TITLE = "The care we offer";
 const TEXT = "General dentistry for the whole family, from the first check-up to a full set of dentures.";
 const SHOW: { id: string; src: string; pos?: string }[] = [
-  { id: "check-up", src: "/photos/room-wide.jpg", pos: "50% 35%" },
-  { id: "cleaning", src: "/photos/xray-desk.jpg" },
-  { id: "fillings", src: "/photos/xray-held.jpg" },
-  { id: "extractions", src: "/photos/chair-check.jpg" },
-  { id: "root-canal", src: "/photos/model-tall.jpg", pos: "50% 30%" },
-  { id: "whitening", src: "/photos/room-smile.jpg", pos: "50% 40%" },
-  { id: "dentures", src: "/photos/family-xray.jpg" },
-  { id: "children", src: "/photos/xray-tall.jpg" },
+  { id: "check-up", src: "/photos/room-wide.webp", pos: "50% 35%" },
+  { id: "cleaning", src: "/photos/xray-desk.webp" },
+  { id: "fillings", src: "/photos/xray-held.webp" },
+  { id: "extractions", src: "/photos/chair-check.webp" },
+  { id: "root-canal", src: "/photos/model-tall.webp", pos: "50% 30%" },
+  { id: "whitening", src: "/photos/room-smile.webp", pos: "50% 40%" },
+  { id: "dentures", src: "/photos/family-xray.webp" },
+  { id: "children", src: "/photos/xray-tall.webp" },
 ];
 const STEP = 11; // degrees between cards on the rim
 const START = 0; // the treatment at the top before the scroll turns the dial
@@ -110,7 +110,9 @@ export default function Services() {
       const idx = Math.max(0, Math.min(n - 1, Math.round(-a / STEP)));
       if (idx !== cur) { cur = idx; setOn(idx); }
     };
+    const seen = watchVisible(el);
     const loop = () => {
+      if (!seen.on) { raf = requestAnimationFrame(loop); return; }
       if (!drag) {
         if (target !== null) { a += (target - a) * (still ? 1 : 0.14); if (Math.abs(target - a) < 0.02) { a = target; target = null; } }
         else if (!follow) { a += v; v *= 0.92; if (Math.abs(v) < 0.05) { v = 0; target = Math.round(a / STEP) * STEP; } }
@@ -138,7 +140,7 @@ export default function Services() {
     el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); el.addEventListener("click", click, true);
     window.addEventListener("resize", layout);
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("click", click, true); window.removeEventListener("resize", layout); };
+    return () => { cancelAnimationFrame(raf); seen.stop(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("click", click, true); window.removeEventListener("resize", layout); };
   }, [n]);
 
   return (

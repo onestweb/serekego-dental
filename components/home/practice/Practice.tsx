@@ -41,7 +41,7 @@ const PARAS = [
   `${SITE.name} is a general dental practice in the Medicyn Forum on Bok Street, in the middle of Welkom. Families, students and people working in town come to us for check-ups, fillings, extractions and everything in between.`,
   "Every patient gets their own time. You choose it, we hold it, and the dentist sees you when you arrive, with time to explain what we find and what it costs before anything is done.",
 ];
-const PHOTO = { src: "/photos/model-tall.jpg", alt: "A dentist examining a patient's teeth through a dental microscope", pos: "50% 30%" };
+const PHOTO = { src: "/photos/model-tall.webp", alt: "A dentist examining a patient's teeth through a dental microscope", pos: "50% 30%" };
 
 /* Final states, also what reduced motion shows. */
 const fmtWait = (h: number) => `${Math.floor(h)} h ${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;

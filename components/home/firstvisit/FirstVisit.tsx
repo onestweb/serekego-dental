@@ -31,10 +31,10 @@ import { VISIT_STEPS } from "@/lib/content";
 const TITLE = "Your first visit";
 const TEXT = "What happens from the moment you book to the moment you leave.";
 const PHOTOS = [
-  { src: "/photos/room-smile.jpg", alt: "A dentist taking a photo of a smiling patient's teeth", pos: "50% 35%" },
-  { src: "/photos/chair-check.jpg", alt: "A patient settled in the chair before treatment", pos: "50% 50%" },
-  { src: "/photos/room-wide.jpg", alt: "A dentist examining a patient's teeth", pos: "50% 30%" },
-  { src: "/photos/xray-desk.jpg", alt: "A patient listening as her treatment is explained", pos: "40% 40%" },
+  { src: "/photos/room-smile.webp", alt: "A dentist taking a photo of a smiling patient's teeth", pos: "50% 35%" },
+  { src: "/photos/chair-check.webp", alt: "A patient settled in the chair before treatment", pos: "50% 50%" },
+  { src: "/photos/room-wide.webp", alt: "A dentist examining a patient's teeth", pos: "50% 30%" },
+  { src: "/photos/xray-desk.webp", alt: "A patient listening as her treatment is explained", pos: "40% 40%" },
 ];
 const TURNS = [-2, 3, -4, 2];
 

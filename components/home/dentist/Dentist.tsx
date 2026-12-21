@@ -34,7 +34,7 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const PORTRAIT = { src: "/photos/dentist-standin.jpg", alt: `${SITE.dentist.name}, smiling in a white coat`, pos: "50% 25%" }; // CONFIRM: stand-in photo
+const PORTRAIT = { src: "/photos/dentist-standin.webp", alt: `${SITE.dentist.name}, smiling in a white coat`, pos: "50% 25%" }; // CONFIRM: stand-in photo
 const BIO = [
   "Dr Serekego looks after patients of every age at the Medicyn Forum, from children's first check-ups to fillings, extractions and dentures.", // CONFIRM
   "Patients are seen at their booked time, with room in every appointment to ask questions.",

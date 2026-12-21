@@ -34,14 +34,14 @@ const CTA = { label: "Book a time", href: "/book#book" };
    2. NAVBAR
    ================================================================== */
 export default function Navbar() {
-  const nav = useNavbar({ transparentOverHero: true, compactAt: 24, hideOnScroll: false });
+  const nav = useNavbar({ transparentOverHero: true, compactAt: 24, hideOnScroll: true });
   const open = useOpenState();
   const glass = nav.overHero && !nav.menuOpen;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-[120%]" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden && !nav.menuOpen ? "-translate-y-[120%]" : ""}`}
       >
         <div className={`wrap transition-[padding] duration-500 ease-site ${nav.compact ? "pt-3" : "pt-5"}`}>
           <nav

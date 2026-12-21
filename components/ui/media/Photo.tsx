@@ -1,7 +1,7 @@
 /* ==================================================================
    PHOTO (one photo, cropped to its box)
    ------------------------------------------------------------------
-   <Photo src="/photos/x.jpg" alt="..." className="aspect-[4/5]" />
+   <Photo src="/photos/x.webp" alt="..." className="aspect-[4/5]" />
    Props: src, alt, className (sets the box), position (object-position),
    priority, sizes, reveal (adds data-img so <Reveal> unmasks it).
 

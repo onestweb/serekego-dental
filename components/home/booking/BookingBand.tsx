@@ -29,7 +29,7 @@ const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${S
 export default function BookingBand({
   title = "Your time awaits",
   text = "Choose a time that suits you and keep it. No queue, no guessing.",
-  photo = { src: "/photos/xray-held.jpg", alt: "A dentist at work with magnifying loupes", pos: "60% 40%" },
+  photo = { src: "/photos/xray-held.webp", alt: "A dentist at work with magnifying loupes", pos: "60% 40%" },
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   const [now, setNow] = useState<string | null>(null);

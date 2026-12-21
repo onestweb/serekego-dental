@@ -97,7 +97,10 @@ export function useNavbar({ transparentOverHero = true, compactAt = 24, hideOnSc
     const onScroll = () => {
       const y = window.scrollY;
       setCompact(y > compactAt);
-      setHidden(hideOnScroll && y > lastY.current && y > window.innerHeight * 0.9);
+      if (y <= 120) setHidden(false);
+      const dy = y - lastY.current;
+      if (Math.abs(dy) < 6) return; // ignore tiny wobbles, so the bar doesn't flicker
+      setHidden(hideOnScroll && dy > 0 && y > 120); // down: tuck away; up: back at once
       lastY.current = y;
     };
     const frame = requestAnimationFrame(onScroll);

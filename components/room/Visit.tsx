@@ -119,7 +119,7 @@ export default function Visit({ id = "visit", full = false }: { id?: string; ful
                 <div key={d.day} className="grid grid-cols-[clamp(6rem,12vw,9rem)_1fr] items-center gap-0">
                   <dt className={`text-[16px] font-semibold ${today ? "text-brand" : ""}`}>
                     {d.day}
-                    {today && <span className="ml-2 text-[13px] font-semibold text-brand">today</span>}
+                    {today && <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-brand sm:ml-2 sm:inline sm:text-[13px] sm:normal-case sm:tracking-normal">today</span>}
                   </dt>
                   <dd className="relative h-11 rounded-full bg-surface">
                     <span className={`absolute inset-y-0 left-4 flex items-center text-[15px] tnum ${d.closed ? "text-muted" : "font-semibold sm:hidden"} ${today ? "text-brand" : ""}`}>{d.closed ? "Closed" : `${d.open}–${d.close}`}</span>

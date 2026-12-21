@@ -119,7 +119,7 @@ export default function ClockList() {
             return (
               <li key={t.id} id={t.id} data-card className="relative aspect-[4/5] scroll-mt-28 overflow-hidden rounded-[22px] bg-header-background text-white">
                 <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : t.id)} className="absolute inset-0 text-left">
-                  <Image src={`/photos/${ph.src}.jpg`} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" style={{ objectPosition: ph.pos ?? "50% 40%" }} />
+                  <Image src={`/photos/${ph.src}.webp`} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" className="object-cover" style={{ objectPosition: ph.pos ?? "50% 40%" }} />
                   <span aria-hidden="true" /* taste-skill-ignore: neutral scrim under text on a photo */ className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.9)_8%,rgba(15,30,51,.25)_50%,rgba(15,30,51,.05)_75%)]" />
                   <span className="absolute left-4 top-4 grid place-items-center rounded-full bg-white p-1.5 sm:left-5 sm:top-5">
                     <Dial m={t.m} v={t.v} />
