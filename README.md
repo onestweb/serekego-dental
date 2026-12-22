@@ -49,4 +49,10 @@ Appointments are requests until reception confirms a time.
 ## Sample pictures
 
 The portraits in `public/samples` are free Pexels stock photos (7578811, 19963182). The before-and-after
-pictures there are drawn illustrations, not photos of patients.
+photos there show real treatments from published dental cases, not patients of this practice. They were cropped and
+lined up, nothing else was changed. All four are under the CC BY 4.0 licence, so keep the credit line on the page:
+
+- `clean`: Ghodpage et al., Cureus, https://doi.org/10.7759/cureus.119182
+- `white`: Mehra et al., Cureus, https://doi.org/10.7759/cureus.119724
+- `chip`: Liu et al., Clinical Case Reports, https://doi.org/10.1002/ccr3.73783
+- `gap`: Rathod et al., Cureus, https://doi.org/10.7759/cureus.114175

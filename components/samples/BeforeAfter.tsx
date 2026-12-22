@@ -5,13 +5,14 @@
    ------------------------------------------------------------------
    <BeforeAfter />  id="before-after"
 
-   A clock hand sweeps round the picture and leaves the after behind
-   it. Scroll or slide to turn the hand. Drawn illustrations, not
-   patients (lib/samples.ts).
+   One wide picture with a divider to drag and the treatments above it. Real cases from
+   published dental articles, not patients of this practice
+   (lib/samples.ts).
    ================================================================== */
 
 import { useState } from "react";
 import Compare from "@/components/ui/compare/Compare";
+import Credit from "@/components/ui/compare/Credit";
 import { CASES } from "@/lib/samples";
 
 export default function BeforeAfter({ start = 0 }: { start?: number }) {
@@ -34,10 +35,10 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
             ))}
           </ul>
         </div>
-        <Compare key={CASES[on].id} item={CASES[on]} reveal="sweep" rest={62} tag="!hidden" className="mt-10 aspect-[4/3] rounded-[22px] sm:aspect-[2/1]" sizes="100vw" />
+        <Compare key={CASES[on].id} item={CASES[on]} className="mt-10 aspect-[4/3] rounded-[22px] sm:aspect-[2/1]" sizes="100vw" />
         <div className="mt-6 flex flex-wrap justify-between gap-x-10 gap-y-2">
-          <p className="max-w-xl text-[18px] leading-[1.55]">{CASES[on].text} Slide across to turn the hand.</p>
-          <p className="text-[14px] text-muted">Sample illustration, not a patient.</p>
+          <p className="max-w-xl text-[18px] leading-[1.55]">{CASES[on].text}</p>
+          <Credit item={CASES[on]} className="text-muted" />
         </div>
       </div>
     </section>
